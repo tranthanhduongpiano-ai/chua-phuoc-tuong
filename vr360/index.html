@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tour 360° Chùa Phước Tường</title>
+<link rel="stylesheet" href="tour.css">
+<style>html, body { margin: 0; height: 100%; background: #0b0a09; } #vr360 { position: fixed; inset: 0; }</style>
+</head>
+<body>
+<div id="vr360"></div>
+<script type="module">
+  import { mountTour } from "./tour.js";
+  window.vr360 = mountTour(document.getElementById("vr360")); // window.vr360.go("p103") để chuyển điểm từ trang ngoài
+</script>
+</body>
+</html>

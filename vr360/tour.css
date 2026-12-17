@@ -1,0 +1,76 @@
+/* Khối VR360 - giao diện tạm, chưa thiết kế. Đổi màu ở các biến dưới đây khi làm web. */
+@import url("./lib/psv.css");
+@import url("./diem-di-toi.css"); /* điểm đi tới mẫu "Vòng Thiền", dùng chung 3 web chùa */
+.vr {
+  --vr-bg: #0b0a09;
+  --vr-ink: #f4efe6;
+  --vr-panel: rgba(12, 11, 10, 0.82);
+  --vr-line: rgba(244, 239, 230, 0.22);
+  --vr-accent: #c9a45c;
+  --vr-hot: #b3261e;
+  --vr-font: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  position: relative; overflow: hidden; background: var(--vr-bg); color: var(--vr-ink); font-family: var(--vr-font);
+  min-height: 320px;
+}
+.vr *, .vr *::before, .vr *::after { box-sizing: border-box; }
+.vr-view { position: absolute; inset: 0; }
+.vr button { font: inherit; color: inherit; }
+
+/* tên chùa + điểm đang đứng */
+.vr-top {
+  position: absolute; left: 14px; top: 14px; z-index: 30; display: flex; flex-direction: column; gap: 2px;
+  padding: 8px 14px; border-radius: 10px; background: var(--vr-panel); pointer-events: none; max-width: calc(100% - 28px);
+}
+.vr-top b { font-size: 15px; letter-spacing: 0.02em; }
+.vr-where { font-size: 12.5px; opacity: 0.8; }
+
+/* thanh nút */
+.vr-bar {
+  position: absolute; right: 14px; bottom: 14px; z-index: 30; display: flex; gap: 6px;
+  padding: 6px; border-radius: 12px; background: var(--vr-panel);
+}
+.vr-bar button {
+  display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 12px; border: 1px solid transparent; border-radius: 8px;
+  background: none; cursor: pointer; font-size: 13px; white-space: nowrap;
+}
+.vr-bar button:hover { border-color: var(--vr-line); }
+.vr-bar button[aria-pressed="true"] { background: var(--vr-accent); color: #111; }
+.vr-bar svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 700px) { .vr-bar span { display: none; } .vr-bar button { padding: 0 10px; } }
+
+/* sơ đồ nhỏ */
+.vr-map {
+  position: absolute; left: 14px; bottom: 14px; z-index: 30; width: min(300px, 46vw); aspect-ratio: 5 / 4;
+  border-radius: 12px; background: var(--vr-panel); border: 1px solid var(--vr-line); overflow: hidden;
+}
+.vr-map-svg, .vr-map-svg svg { width: 100%; height: 100%; display: block; }
+.vr-map line { stroke: rgba(244, 239, 230, 0.28); }
+.vr-map polygon { fill: rgba(201, 164, 92, 0.12); stroke: rgba(201, 164, 92, 0.5); stroke-width: 0.12; }
+.vr-map .cone path { fill: rgba(201, 164, 92, 0.35); }
+.vr-map .node { cursor: pointer; }
+.vr-map .node circle { fill: #2a2622; stroke: var(--vr-ink); }
+.vr-map .node.on circle { fill: var(--vr-hot); stroke: var(--vr-accent); }
+.vr-map .node text { fill: var(--vr-ink); font-weight: 600; pointer-events: none; }
+.vr-map text.lm { fill: var(--vr-accent); paint-order: stroke; stroke: #000; stroke-width: 0.25px; pointer-events: none; }
+.vr-map-zoom {
+  position: absolute; right: 6px; top: 6px; padding: 3px 9px; border-radius: 6px; border: 1px solid var(--vr-line);
+  background: rgba(0, 0, 0, 0.5); font-size: 12px; cursor: pointer;
+}
+.vr-map[hidden], .vr-list[hidden] { display: none; }
+
+/* danh sách điểm */
+.vr-list {
+  position: absolute; z-index: 40; top: 0; right: 0; bottom: 0; width: min(420px, 100%);
+  display: flex; flex-direction: column; background: var(--vr-panel); backdrop-filter: blur(6px); border-left: 1px solid var(--vr-line);
+}
+.vr-list-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid var(--vr-line); }
+.vr-list-head button { width: 34px; height: 34px; border: 0; background: none; cursor: pointer; }
+.vr-list-head svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+.vr-list-body { overflow: auto; padding: 4px 14px 20px; }
+.vr-list h4 { margin: 16px 0 8px; font-size: 13px; font-weight: 600; color: var(--vr-accent); }
+.vr-list h4 small { opacity: 0.7; font-weight: 400; }
+.vr-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.vr-grid button { display: flex; flex-direction: column; gap: 4px; padding: 0; border: 2px solid transparent; border-radius: 8px; background: none; cursor: pointer; text-align: left; font-size: 12px; overflow: hidden; }
+.vr-grid button[aria-current="true"] { border-color: var(--vr-hot); }
+.vr-grid img { width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; display: block; background: #222; }
+.vr-grid span { padding: 0 6px 6px; opacity: 0.9; }

@@ -1,0 +1,31 @@
+/* Điểm đi tới "Vòng Thiền": vòng nét bút tự vẽ trên nền, mũi tên son đóng xuống như đóng ấn. Dùng chung 3 web chùa. */
+.psv-virtual-tour-arrows { filter: none; }
+.go { --gold-ink: #f0d698; --ivory-ink: #fff6e2; --son: #b3301c; --beat: 3.8s; --w: var(--wait, 0s); cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.go-in { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: scale(var(--size, 1)); transition: scale 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s; animation: go-in 0.5s ease-out both; }
+.go:hover .go-in, .go:focus-visible .go-in { scale: 1.12; filter: brightness(1.12) drop-shadow(0 0 7px rgba(255, 214, 140, 0.75)); }
+.go:active .go-in { scale: 0.96; }
+.go-floor { position: absolute; left: -48px; top: -48px; width: 96px; height: 96px; transform: scaleY(var(--flat, 0.45)); }
+.go-top { position: absolute; left: -24px; bottom: 2px; width: 48px; height: 64px; }
+.go svg { width: 100%; height: 100%; overflow: visible; display: block; }
+.go svg * { transform-origin: 0 0; }
+.go-top svg { filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6)); }
+.go .paper { fill: rgba(14, 8, 4, 0.34); stroke: rgba(255, 246, 226, 0.4); stroke-width: 2; stroke-dasharray: 1.5 5; stroke-linecap: round; }
+.go .ink { fill: none; stroke-linecap: round; stroke-dasharray: 100 101; animation: go-draw var(--beat) cubic-bezier(0.55, 0.1, 0.25, 1) var(--w) infinite; }
+.go .u { stroke: rgba(14, 8, 4, 0.82); stroke-width: 13; }
+.go .a { stroke: var(--ivory-ink); stroke-width: 7.5; }
+.go .b { stroke: var(--ivory-ink); stroke-width: 1.4; animation-delay: calc(var(--w) + 0.1s); }
+.go .c { stroke: var(--gold-ink); stroke-width: 1.6; animation-delay: calc(var(--w) + 0.18s); }
+.go .seal { fill: var(--son); stroke: var(--ivory-ink); stroke-width: 2; animation: go-seal var(--beat) linear var(--w) infinite; }
+.go .seal-in { fill: none; stroke: var(--gold-ink); stroke-width: 1.4; animation: go-seal var(--beat) linear var(--w) infinite; }
+.go .fleck { fill: var(--ivory-ink); stroke: #120b06; stroke-width: 0.8; opacity: 0; animation: go-fleck var(--beat) linear var(--w) infinite; }
+.go .brush { fill: var(--son); stroke: var(--ivory-ink); stroke-width: 3; stroke-linejoin: round; paint-order: stroke; }
+.go .stamp { animation: go-stamp var(--beat) linear var(--w) infinite; }
+.go .burst { fill: none; stroke: var(--gold-ink); stroke-width: 6; opacity: 0; }
+.go.hit .burst { animation: go-hit 0.6s cubic-bezier(0.15, 0.6, 0.35, 1) both; }
+@keyframes go-draw { 0% { stroke-dashoffset: 100; opacity: 0; } 3% { opacity: 1; } 52% { stroke-dashoffset: 0; } 86% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes go-stamp { 0% { transform: translateY(-16px) rotate(-5deg); } 40% { transform: translateY(-23px) rotate(4deg); animation-timing-function: cubic-bezier(0.7, 0, 1, 0.6); } 53% { transform: translateY(-1px) scale(1.14, 0.86); animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1); } 62% { transform: translateY(-8px) scale(0.97, 1.04); } 70% { transform: translateY(-5px); } 100% { transform: translateY(-16px) rotate(-5deg); } }
+@keyframes go-seal { 0%, 51% { transform: rotate(45deg) scale(0.8); } 56% { transform: rotate(45deg) scale(1.5); } 70%, 100% { transform: rotate(45deg) scale(0.8); } }
+@keyframes go-fleck { 0%, 52% { transform: scale(0.4); opacity: 0; } 58% { transform: scale(1); opacity: 1; } 85% { opacity: 0.8; } 100% { transform: scale(1.12); opacity: 0; } }
+@keyframes go-hit { from { transform: scale(0.2); opacity: 1; } to { transform: scale(2.1); opacity: 0; } }
+@keyframes go-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .go-in, .go svg * { animation: none; } }
