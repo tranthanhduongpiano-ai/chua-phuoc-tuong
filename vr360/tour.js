@@ -254,7 +254,7 @@ export function mountTour(root, { start } = {}) {
     $(".vr-info-body").innerHTML = `
       ${im.length ? `<button type="button" class="vr-info-ph${im[0].tall ? " tall" : ""}" data-anh="0"><img src="${dauAnh(im[0].n)}" alt="${esc(d.title)}"></button>` : ""}
       ${im.length > 1 ? `<div class="vr-info-shots">${im.map((m, k) => `<button type="button" data-anh="${k}" aria-label="Xem ảnh ${k + 1}"><img src="${dauAnh(m.n, true)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
-      <div class="vr-info-in"><h3>${esc(d.title)}</h3>${richText(d.text)}</div>`;
+      ${d.text ? `<div class="vr-info-in">${richText(d.text)}</div>` : ""}`; // kiểu Drake chọn 18/12: không tên, chỉ ảnh (+ chữ Hán đã duyệt)
     $(".vr-info").hidden = false;
     showList(false);
   }
