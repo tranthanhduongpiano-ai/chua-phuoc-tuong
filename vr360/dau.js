@@ -639,7 +639,7 @@ export const DAU = {
 },
 "g-ban-tho-to": {
 "title": "Bàn thờ Tổ",
-"text": "",
+"text": "§五葉流芳|Ngũ diệp lưu phương|năm lá (năm tông Thiền) lưu truyền tiếng thơm",
 "imgs": [
 {
 "n": "1ro8RDbtGto2Ny9WJ7T29AEuTnHgmpwxX",
@@ -738,7 +738,7 @@ export const DAU = {
 },
 "moi-hp-67": {
 "title": "Hoành phi Tổ ấn trùng quang",
-"text": "",
+"text": "§祖印重光|Tổ ấn trùng quang|tâm ấn của chư Tổ lại rạng sáng\n§佛法長興但願國王壽萬古|Phật pháp trường hưng đãn nguyện quốc vương thọ vạn cổ|Phật pháp mãi hưng thịnh, chỉ nguyện nhà vua sống lâu muôn đời\n§福祥寺主香字心壽證明|Phước Tường tự chủ hương tự Tâm Thọ chứng minh|vị chủ hương chùa Phước Tường, tên chữ là Tâm Thọ, chứng minh",
 "imgs": [
 {
 "n": "1e4Cijn60SLCiWk8Cp9XXFmxvHYmELjrW",
