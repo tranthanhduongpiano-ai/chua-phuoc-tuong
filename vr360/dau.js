@@ -3,7 +3,7 @@
 // DAU_DIEM[điểm] = [[id, yaw, pitch], ...] (yaw cùng hệ với mũi tên đi tới).
 export const DAU = {
 "g-cong-tam-quan": {
-"title": "Cổng tam quan",
+"title": "Các chi tiết",
 "text": "§福祥寺|Phước Tường tự|chùa Phước Tường\n§莊嚴|Trang nghiêm|trang nghiêm\n§清靜|Thanh tịnh|trong sạch, lặng yên\n§祥雲普覆同霑法雨之河沙|Tường vân phổ phú, đồng triêm pháp vũ chi hà sa|mây lành che khắp, chúng sinh đông như cát sông Hằng cùng thấm mưa pháp\n§福海無邊眾仰佛恩之浩蕩|Phước hải vô biên, chúng ngưỡng Phật ân chi hạo đãng|biển phước không bờ, muôn người ngưỡng ơn Phật bao la\n§菩提道天下通行|Bồ đề đạo thiên hạ thông hành|đường Bồ đề, khắp thiên hạ cùng đi\n§般若門聖賢出入|Bát nhã môn thánh hiền xuất nhập|cửa Bát nhã, thánh hiền ra vào",
 "imgs": [
 {
@@ -72,7 +72,7 @@ export const DAU = {
 ]
 },
 "g-bien-di-tich": {
-"title": "Bảng di tích",
+"title": "Các chi tiết",
 "text": "",
 "imgs": [
 {
@@ -81,7 +81,7 @@ export const DAU = {
 ]
 },
 "g-mat-tien": {
-"title": "Mặt tiền nhà cổ",
+"title": "Các chi tiết",
 "text": "",
 "imgs": [
 {
@@ -94,7 +94,7 @@ export const DAU = {
 ]
 },
 "g-dinh-bo-tat": {
-"title": "Đình bốn vị Bồ Tát",
+"title": "Các chi tiết",
 "text": "",
 "imgs": [
 {
@@ -119,7 +119,7 @@ export const DAU = {
 ]
 },
 "g-phat-dai-sen": {
-"title": "Tượng Phật trên đài sen",
+"title": "Các chi tiết",
 "text": "",
 "imgs": [
 {
@@ -128,7 +128,7 @@ export const DAU = {
 ]
 },
 "g-cuc-lac-dai": {
-"title": "Cực Lạc đài",
+"title": "Các chi tiết",
 "text": "§極樂臺|Cực Lạc đài|đài Cực Lạc",
 "imgs": [
 {
@@ -156,7 +156,7 @@ export const DAU = {
 ]
 },
 "g-cong-thap-co": {
-"title": "Cổng khu tháp cổ",
+"title": "Các chi tiết",
 "text": "§曇花落去有餘香|Đàm hoa lạc khứ hữu dư hương|hoa ưu đàm rụng rồi vẫn còn hương\n§法身獨路依然坐裏看青山|Pháp thân độc lộ, y nhiên tọa lý khán thanh sơn|pháp thân một lối riêng, vẫn ngồi yên ngắm núi xanh\n§寶鐸長鳴不斷門前流綠水|Bảo đạc trường minh, bất đoạn môn tiền lưu lục thủy|chuông báu ngân dài, trước cửa nước biếc chảy mãi không dứt\n§悟了無生法|Ngộ liễu vô sanh pháp|ngộ được pháp vô sanh\n§歸空即故鄉|Quy không tức cố hương|trở về cõi không là về quê cũ\n§貴龍水遶萬年興|Quý long thủy nhiễu vạn niên hưng|đất rồng quý, nước bao quanh, muôn năm hưng thịnh\n§寶地沙遥千古雄|Bảo địa sa diêu thiên cổ hùng|đất báu, cát trải xa, nghìn xưa hùng tráng",
 "imgs": [
 {
@@ -204,7 +204,7 @@ export const DAU = {
 ]
 },
 "g-thap-1953": {
-"title": "Tháp năm 1953",
+"title": "Các chi tiết",
 "text": "§空山萬代興|Không sơn vạn đại hưng|núi vắng muôn đời hưng thịnh\n§寶塔千年在|Bảo tháp thiên niên tại|tháp báu nghìn năm còn mãi",
 "imgs": [
 {
@@ -229,7 +229,7 @@ export const DAU = {
 ]
 },
 "g-thap-bao-ngoc": {
-"title": "Tháp Hòa thượng Bửu Ngọc",
+"title": "Các chi tiết",
 "text": "§玉骨安藏石塔中|Ngọc cốt an tàng thạch tháp trung|xương ngọc yên cất trong tháp đá\n§寶光寂照金臺上|Bửu quang tịch chiếu kim đài thượng|ánh báu lặng soi trên đài vàng\n§祥光留舍利玉照輝煌葉千秋|Tường quang lưu xá-lợi, ngọc chiếu huy hoàng diệp thiên thu|ánh lành lưu giữ xá-lợi, ngọc soi rực rỡ nghìn thu\n§福地置全身寶塔莊嚴紅萬古|Phước địa trí toàn thân, bảo tháp trang nghiêm hồng vạn cổ|đất phước an trí toàn thân, tháp báu trang nghiêm muôn thuở",
 "imgs": [
 {
@@ -309,7 +309,7 @@ export const DAU = {
 ]
 },
 "g-thap-do": {
-"title": "Tháp mới",
+"title": "Các chi tiết",
 "text": "",
 "imgs": [
 {
@@ -354,7 +354,7 @@ export const DAU = {
 ]
 },
 "g-tinh-do": {
-"title": "Tịnh Độ Đạo Tràng",
+"title": "Các chi tiết",
 "text": "§暮鼓晨鐘驚醒愛河名利客|Mộ cổ thần chung kinh tỉnh ái hà danh lợi khách|trống chiều chuông sớm đánh thức người mải mê danh lợi giữa sông ái\n§經聲佛號喚回苦海夢迷人|Kinh thanh Phật hiệu hoán hồi khổ hải mộng mê nhân|tiếng kinh, hiệu Phật gọi người mê mộng quay về từ biển khổ\n§娑婆普濟三根客|Ta bà phổ tế tam căn khách|nơi cõi Ta bà, cứu độ khắp chúng sinh cả ba căn cơ\n§淨土圓迎九品賓|Tịnh độ viên nghênh cửu phẩm tân|cõi Tịnh độ đón trọn khách về chín phẩm sen",
 "imgs": [
 {
@@ -385,7 +385,7 @@ export const DAU = {
 ]
 },
 "g-ban-tho-nha-go": {
-"title": "Bàn thờ nhà gỗ",
+"title": "Các chi tiết",
 "text": "",
 "imgs": [
 {
@@ -402,7 +402,7 @@ export const DAU = {
 ]
 },
 "g-hp-dai-hung": {
-"title": "Hoành phi Đại Hùng Bửu Điện",
+"title": "Các chi tiết",
 "text": "§大雄寶殿|Đại Hùng Bửu Điện|điện báu thờ đấng Đại Hùng (đức Phật)",
 "imgs": [
 {
@@ -434,7 +434,7 @@ export const DAU = {
 ]
 },
 "g-hp-chanh-phap": {
-"title": "Hoành phi Chánh pháp xương minh",
+"title": "Các chi tiết",
 "text": "§正法昌明|Chánh pháp xương minh|chánh pháp sáng rạng\n§法演真乘實誌弘宗風萬古|Pháp diễn chân thừa, thật chí hoằng tông phong vạn cổ|pháp diễn bày thừa chân thật, chí thật hoằng dương tông phong muôn thuở\n§印宣佛性貴詮紹祖道千秋|Ấn tuyên Phật tánh, quý thuyên thiệu Tổ đạo thiên thu|tâm ấn tuyên bày Phật tánh, quý lời giảng nối đạo Tổ nghìn thu",
 "imgs": [
 {
@@ -451,7 +451,7 @@ export const DAU = {
 ]
 },
 "g-hp-ho-phap": {
-"title": "Hoành phi Hộ pháp hưng long",
+"title": "Các chi tiết",
 "text": "§護法興隆|Hộ pháp hưng long|giữ gìn Phật pháp hưng thịnh",
 "imgs": [
 {
@@ -460,7 +460,7 @@ export const DAU = {
 ]
 },
 "g-hp-dan-trang": {
-"title": "Hoành phi Đàn tràng cát khánh",
+"title": "Các chi tiết",
 "text": "§壇場吉慶|Đàn tràng cát khánh|đàn tràng tốt lành",
 "imgs": [
 {
@@ -469,7 +469,7 @@ export const DAU = {
 ]
 },
 "g-hp-tu-hang": {
-"title": "Hoành phi Từ hàng tế chúng",
+"title": "Các chi tiết",
 "text": "§慈航濟眾|Từ hàng tế chúng|thuyền từ cứu độ chúng sinh\n§功賞罪懲佛法王法威儀六律|Công thưởng tội trừng, Phật pháp vương pháp uy nghi lục luật|có công thì thưởng, có tội thì răn; phép Phật, phép nước, uy nghi theo sáu luật\n§善行惡改正心脩己須禮三身|Thiện hành ác cải, chánh tâm tu kỷ tu lễ tam thân|làm lành sửa dữ, giữ lòng ngay, sửa mình, nên kính lễ Tam thân",
 "imgs": [
 {
@@ -499,7 +499,7 @@ export const DAU = {
 ]
 },
 "g-hp-tam-vo-tu": {
-"title": "Hoành phi Tam vô tư địa",
+"title": "Các chi tiết",
 "text": "§三無私地|Tam vô tư địa|nơi ba điều vô tư (trời che, đất chở, nhật nguyệt soi không riêng ai)",
 "imgs": [
 {
@@ -508,7 +508,7 @@ export const DAU = {
 ]
 },
 "g-hp-bao-phiet": {
-"title": "Hoành phi Bửu phiệt khánh sanh",
+"title": "Các chi tiết",
 "text": "§寶筏慶生|Bửu phiệt khánh sanh|bè báu đưa chúng sinh qua bờ, đáng mừng\n§天地無私不為親疎王正法|Thiên địa vô tư, bất vị thân sơ vương chánh pháp|trời đất không thiên vị, chẳng vì thân hay sơ mà sai phép công\n§神明暗察何忘貴賤處其公|Thần minh ám sát, hà vong quý tiện xử kỳ công|thần minh xét kín, nào quên sang hèn, xử việc đều công bằng",
 "imgs": [
 {
@@ -528,7 +528,7 @@ export const DAU = {
 ]
 },
 "g-hp-khanh-thuong": {
-"title": "Hoành phi Khánh thưởng hình uy",
+"title": "Các chi tiết",
 "text": "§慶賞形威|Khánh thưởng hình uy|thưởng điều lành, uy nghiêm răn phạt điều dữ",
 "imgs": [
 {
@@ -543,7 +543,7 @@ export const DAU = {
 ]
 },
 "g-hp-tu-van": {
-"title": "Hoành phi Từ vân phổ phú",
+"title": "Các chi tiết",
 "text": "§慈雲普覆|Từ vân phổ phú|mây từ che khắp",
 "imgs": [
 {
@@ -563,7 +563,7 @@ export const DAU = {
 ]
 },
 "g-hp-phap-vu": {
-"title": "Hoành phi Pháp vũ",
+"title": "Các chi tiết",
 "text": "§法雨霑恩|Pháp vũ triêm ân|mưa pháp thấm ơn",
 "imgs": [
 {
@@ -572,7 +572,7 @@ export const DAU = {
 ]
 },
 "g-hp-chung-trung-ton": {
-"title": "Hoành phi Chúng trung tôn",
+"title": "Các chi tiết",
 "text": "§衆中尊|Chúng trung tôn|bậc tôn quý nhất giữa muôn loài\n§法現玄通萬載恩光應照|Pháp hiện huyền thông vạn tải ân quang ứng chiếu|pháp hiện thần thông huyền diệu, ánh sáng ân đức muôn năm soi tỏa\n§道參三昧千秋普德長留|Đạo tham tam muội thiên thu phổ đức trường lưu|đạo thấm nhập tam muội, đức rộng khắp nghìn thu mãi còn",
 "imgs": [
 {
@@ -589,7 +589,7 @@ export const DAU = {
 ]
 },
 "g-hp-trai-phai": {
-"title": "Hai bảng hai bên",
+"title": "Các chi tiết",
 "text": "§右乀爲正|Hữu phất vi chánh|nét mác bên phải là ngay chánh",
 "imgs": [
 {
@@ -616,7 +616,7 @@ export const DAU = {
 ]
 },
 "g-ho-phap": {
-"title": "Tượng Hộ pháp",
+"title": "Các chi tiết",
 "text": "§摧邪輔正|Tồi tà phụ chánh|dẹp tà, giúp chánh pháp\n§菩提本無樹|Bồ đề bản vô thụ|bồ đề vốn chẳng phải là cây\n§明鏡亦非臺|Minh kính diệc phi đài|gương sáng cũng chẳng phải là đài\n§本來無一物|Bản lai vô nhất vật|xưa nay không một vật\n§何處惹塵埃|Hà xứ nhạ trần ai|bụi bặm bám vào đâu",
 "imgs": [
 {
@@ -638,7 +638,7 @@ export const DAU = {
 ]
 },
 "g-ban-tho-to": {
-"title": "Bàn thờ Tổ",
+"title": "Các chi tiết",
 "text": "§五葉流芳|Ngũ diệp lưu phương|năm lá (năm tông Thiền) lưu truyền tiếng thơm",
 "imgs": [
 {
@@ -659,7 +659,7 @@ export const DAU = {
 ]
 },
 "g-bang-di-tich": {
-"title": "Bằng công nhận di tích",
+"title": "Các chi tiết",
 "text": "",
 "imgs": [
 {
@@ -669,7 +669,7 @@ export const DAU = {
 ]
 },
 "g-vach-cham": {
-"title": "Vách gỗ chạm",
+"title": "Các chi tiết",
 "text": "§極樂界|Cực Lạc giới|cõi Cực Lạc\n§南無法華會上佛菩薩|Nam mô Pháp Hoa hội thượng Phật Bồ Tát|kính lạy chư Phật, Bồ Tát trong hội Pháp Hoa\n§念英雄為國亡身|Niệm anh hùng vị quốc vong thân|nhớ những anh hùng đã bỏ mình vì nước",
 "imgs": [
 {
@@ -710,7 +710,7 @@ export const DAU = {
 ]
 },
 "g-cau-doi-tam-phap": {
-"title": "Câu đối Tâm pháp - Ngôn truyền",
+"title": "Các chi tiết",
 "text": "§心法貫通超日月|Tâm pháp quán thông siêu nhật nguyệt|tâm pháp thông suốt, vượt cả mặt trời mặt trăng\n§言傳妙理自天然|Ngôn truyền diệu lý tự thiên nhiên|lời truyền lý mầu vốn tự nhiên",
 "imgs": [
 {
@@ -724,7 +724,7 @@ export const DAU = {
 ]
 },
 "g-hp-ta-vi-chan": {
-"title": "Hoành phi Tả vi chân",
+"title": "Các chi tiết",
 "text": "§左丿爲真|Tả phiệt vi chân|nét phẩy bên trái là chân thật\n§發達榮華成德皆由心命好|Phát đạt vinh hoa thành đức giai do tâm mệnh hảo|giàu sang, vinh hiển, nên người có đức đều nhờ tâm tốt và mệnh tốt",
 "imgs": [
 {
@@ -737,7 +737,7 @@ export const DAU = {
 ]
 },
 "moi-hp-67": {
-"title": "Hoành phi Tổ ấn trùng quang",
+"title": "Các chi tiết",
 "text": "§祖印重光|Tổ ấn trùng quang|tâm ấn của chư Tổ lại rạng sáng\n§佛法長興但願國王壽萬古|Phật pháp trường hưng đãn nguyện quốc vương thọ vạn cổ|Phật pháp mãi hưng thịnh, chỉ nguyện nhà vua sống lâu muôn đời\n§福祥寺主香字心壽證明|Phước Tường tự chủ hương tự Tâm Thọ chứng minh|vị chủ hương chùa Phước Tường, tên chữ là Tâm Thọ, chứng minh",
 "imgs": [
 {
@@ -755,7 +755,7 @@ export const DAU = {
 ]
 },
 "moi-hp-66": {
-"title": "Hoành phi Phước Tường tự",
+"title": "Các chi tiết",
 "text": "§福祥寺|Phước Tường tự|chùa Phước Tường\n§福址重興本自圓成多信施|Phước chỉ trùng hưng bổn tự viên thành đa tín thí|nền Phước dựng lại, vốn được viên thành nhờ nhiều người tín thí\n§祥基再造也知美麗善工夫|Tường cơ tái tạo dã tri mỹ lệ thiện công phu|nền Tường tạo lại, mới hay công phu khéo léo đẹp đẽ",
 "imgs": [
 {
@@ -780,7 +780,7 @@ export const DAU = {
 ]
 },
 "moi-hp-65": {
-"title": "Hoành phi Tông phong vĩnh chấn",
+"title": "Các chi tiết",
 "text": "§宗風永振|Tông phong vĩnh chấn|nếp tông môn mãi vang dội\n§道場永盛常祈檀越享千秋|Đạo tràng vĩnh thịnh thường kỳ đàn việt hưởng thiên thu|đạo tràng mãi thịnh, thường cầu cho thí chủ hưởng phúc nghìn thu",
 "imgs": [
 {
@@ -794,7 +794,7 @@ export const DAU = {
 ]
 },
 "moi-hp-74": {
-"title": "Hoành phi Mẫu ân cúc dục",
+"title": "Các chi tiết",
 "text": "§母恩鞠育|Mẫu ân cúc dục|ơn mẹ nuôi dưỡng\n§日往月來每念生成重義|Nhật vãng nguyệt lai mỗi niệm sinh thành trọng nghĩa|ngày qua tháng lại, luôn nhớ nghĩa nặng sinh thành",
 "imgs": [
 {
@@ -811,7 +811,7 @@ export const DAU = {
 ]
 },
 "moi-hp-75": {
-"title": "Hoành phi Uy linh hiển hách",
+"title": "Các chi tiết",
 "text": "§威靈顯赫|Uy linh hiển hách|uy linh rạng rỡ\n§正念昭彰一法明來空是色|Chánh niệm chiêu chương nhất pháp minh lai không thị sắc|chánh niệm sáng tỏ, một pháp sáng ra thì không là sắc\n§真源湛寂萬緣了盡色還空|Chân nguyên trạm tịch vạn duyên liễu tận sắc hoàn không|nguồn chân lặng trong, muôn duyên dứt hết thì sắc trở về không",
 "imgs": [
 {
@@ -836,7 +836,7 @@ export const DAU = {
 ]
 },
 "moi-hp-76": {
-"title": "Hoành phi Phụ đạo sinh thành",
+"title": "Các chi tiết",
 "text": "§父道生成|Phụ đạo sinh thành|đạo làm cha: sinh ra và nuôi dưỡng cho nên người\n§冬回春到常思鞠育深恩|Đông hồi xuân đáo thường tư cúc dục thâm ân|đông qua xuân đến, thường nghĩ đến ơn sâu dưỡng dục",
 "imgs": [
 {
@@ -853,4 +853,4 @@ export const DAU = {
 ]
 }
 };
-export const DAU_DIEM = {"p103": [["g-cong-tam-quan", -123, 35.6]], "p046": [["g-bien-di-tich", -34.8, -4.2]], "p121": [["g-mat-tien", 72.8, 22]], "p097": [["g-dinh-bo-tat", 128.8, -6.2]], "p099": [["g-dinh-bo-tat", 138, -10.2]], "p021": [["g-phat-dai-sen", -37, -6.9]], "p012": [["g-cuc-lac-dai", -137.2, -13.3]], "p013": [["g-cuc-lac-dai", -129.8, -7.9]], "p011": [["g-cuc-lac-dai", -177.3, -10.3]], "p006": [["g-cong-thap-co", 59.6, -22.9]], "p003": [["g-thap-1953", 139.9, -12.3]], "p093": [["g-thap-1953", -131.2, -6]], "p019": [["g-thap-bao-ngoc", 66.9, -10.6]], "p004": [["g-thap-do", -12.3, -5.7]], "p026": [["g-tinh-do", 154, -5.9]], "p025": [["g-tinh-do", 111.1, -3.3]], "p027": [["g-tinh-do", 151, -5.9]], "p133": [["g-ban-tho-nha-go", 59, 10.7]], "p075": [["g-hp-dai-hung", 131.7, 52.7]], "p073": [["g-hp-chanh-phap", -145, 36.9]], "p064": [["g-hp-ho-phap", 166.2, 29], ["g-cau-doi-tam-phap", -94.4, -16.5]], "p071": [["g-hp-dan-trang", -154, 26.1], ["g-hp-phap-vu", 17.5, 23.7], ["g-cau-doi-tam-phap", 129, -15]], "p078": [["g-hp-tu-hang", -151, 31]], "p077": [["g-hp-tam-vo-tu", -160.6, 46.7], ["g-thanh-hoang", 123.8, -13.5]], "p084": [["g-hp-bao-phiet", 39.8, 42]], "p085": [["g-hp-khanh-thuong", -6.6, 48.6]], "p055": [["g-hp-tu-van", -44.9, 26.3]], "p060": [["g-hp-tu-van", 62, 38.9]], "p053": [["g-hp-chung-trung-ton", -139.4, 40.5]], "p051": [["g-hp-trai-phai", -150.7, 36.5]], "p081": [["g-ho-phap", 127.9, -11.7], ["moi-hp-66", -111.1, 35.8]], "p074": [["g-ban-tho-to", -147.6, -7.4]], "p059": [["g-bang-di-tich", -135.4, -10.9]], "p066": [["g-bang-di-tich", 153.1, -9.1]], "p039": [["g-vach-cham", -39.9, -8.9]], "p072": [["g-cau-doi-tam-phap", -107, -12]], "p052": [["g-hp-ta-vi-chan", -167.2, 33.3]], "p082": [["moi-hp-67", -103.5, 30.2]], "p080": [["moi-hp-65", -52.2, 32.5]], "p047": [["moi-hp-74", 16.7, -39.4]], "p048": [["moi-hp-75", 18, -24.1]], "p049": [["moi-hp-76", -5.7, -24.2]]};
+export const DAU_DIEM = {"p103": [["g-cong-tam-quan", -123, 35.6]], "p046": [["g-bien-di-tich", -34.4, 6.7]], "p121": [["g-mat-tien", 72.8, 22]], "p097": [["g-dinh-bo-tat", 128.8, -6.2]], "p099": [["g-dinh-bo-tat", 138, -10.2]], "p021": [["g-phat-dai-sen", -37, -6.9]], "p012": [["g-cuc-lac-dai", -137.2, -13.3]], "p013": [["g-cuc-lac-dai", -129.8, -7.9]], "p011": [["g-cuc-lac-dai", -177.3, -10.3]], "p006": [["g-cong-thap-co", 59.6, -22.9]], "p003": [["g-thap-1953", 139.9, -12.3]], "p093": [["g-thap-1953", -131.2, -6]], "p019": [["g-thap-bao-ngoc", 66.9, -10.6]], "p004": [["g-thap-do", -12.3, -5.7]], "p026": [["g-tinh-do", 154, -5.9]], "p025": [["g-tinh-do", 111.1, -3.3]], "p027": [["g-tinh-do", 151, -5.9]], "p133": [["g-ban-tho-nha-go", 59, 10.7]], "p075": [["g-hp-dai-hung", 131.7, 52.7]], "p073": [["g-hp-chanh-phap", -145, 36.9]], "p064": [["g-hp-ho-phap", 166.2, 29], ["g-cau-doi-tam-phap", -94.4, -16.5]], "p071": [["g-hp-dan-trang", -154, 26.1], ["g-hp-phap-vu", 17.5, 23.7], ["g-cau-doi-tam-phap", 129, -15]], "p078": [["g-hp-tu-hang", -151, 31]], "p077": [["g-hp-tam-vo-tu", -160.6, 46.7], ["g-thanh-hoang", 123.8, -13.5]], "p084": [["g-hp-bao-phiet", 39.8, 42]], "p085": [["g-hp-khanh-thuong", -6.6, 48.6]], "p055": [["g-hp-tu-van", -44.9, 26.3]], "p060": [["g-hp-tu-van", 62, 38.9]], "p053": [["g-hp-chung-trung-ton", -139.4, 40.5]], "p051": [["g-hp-trai-phai", -150.7, 36.5]], "p081": [["g-ho-phap", 127.9, -11.7], ["moi-hp-66", -111.1, 35.8]], "p074": [["g-ban-tho-to", -147.6, -7.4]], "p059": [["g-bang-di-tich", -135.4, -10.9]], "p066": [["g-bang-di-tich", 153.1, -9.1]], "p039": [["g-vach-cham", -39.9, -8.9]], "p072": [["g-cau-doi-tam-phap", -107, -12]], "p052": [["g-hp-ta-vi-chan", -167.2, 33.3]], "p082": [["moi-hp-67", -103.5, 30.2]], "p080": [["moi-hp-65", -52.2, 32.5]], "p047": [["moi-hp-74", 16.7, -39.4]], "p048": [["moi-hp-75", 18, -24.1]], "p049": [["moi-hp-76", -5.7, -24.2]]};
