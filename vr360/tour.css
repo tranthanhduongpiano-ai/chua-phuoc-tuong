@@ -74,3 +74,53 @@
 .vr-grid button[aria-current="true"] { border-color: var(--vr-hot); }
 .vr-grid img { width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; display: block; background: #222; }
 .vr-grid span { padding: 0 6px 6px; opacity: 0.9; }
+
+/* ---- dấu chấm than (điểm thông tin) ---- */
+.vr-dau { position: relative; display: flex; align-items: center; gap: 8px; cursor: pointer; outline: none; }
+.vr-dau-cham {
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  background: var(--vr-hot); color: #fff; border: 2px solid var(--vr-accent); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55); transition: transform 0.15s ease;
+}
+.vr-dau-cham svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-linecap: round; }
+.vr-dau::before { content: ""; position: absolute; left: -6px; top: -6px; width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--vr-accent); animation: vr-nhip 2.2s ease-out infinite; pointer-events: none; }
+@keyframes vr-nhip { from { transform: scale(0.75); opacity: 0.9; } to { transform: scale(1.35); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .vr-dau::before { animation: none; opacity: 0.5; } }
+.vr-dau-ten { padding: 4px 10px; border-radius: 8px; background: var(--vr-panel); font-size: 13.5px; white-space: nowrap; }
+.vr-dau:hover .vr-dau-cham, .vr-dau:focus-visible .vr-dau-cham { transform: scale(1.1); }
+.vr-dau.quiet .vr-dau-ten { opacity: 0; transition: opacity 0.2s ease; pointer-events: none; }
+.vr-dau.quiet:hover .vr-dau-ten, .vr-dau.quiet:focus-visible .vr-dau-ten { opacity: 1; }
+
+.vr-info {
+  position: absolute; z-index: 30; top: 12px; right: 12px; bottom: 84px; width: min(400px, calc(100% - 24px));
+  display: flex; flex-direction: column; border-radius: 12px; overflow: hidden;
+  background: rgba(12, 11, 10, 0.92); backdrop-filter: blur(6px); border: 1px solid var(--vr-line);
+}
+.vr-info-x { position: absolute; top: 8px; right: 8px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, 0.6); color: var(--vr-ink); cursor: pointer; display: grid; place-items: center; }
+.vr-info-x svg, .vr-light button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+.vr-info-body { overflow: auto; }
+.vr-info-ph { display: block; width: 100%; padding: 0; border: 0; background: #000; cursor: zoom-in; }
+.vr-info-ph img { display: block; width: 100%; max-height: 280px; object-fit: cover; }
+.vr-info-ph.tall img { object-fit: contain; }
+.vr-info-shots { display: flex; gap: 6px; padding: 8px 12px 0; overflow-x: auto; }
+.vr-info-shots button { flex: none; padding: 0; border: 1px solid var(--vr-line); border-radius: 6px; overflow: hidden; background: none; cursor: zoom-in; }
+.vr-info-shots img { display: block; width: 68px; height: 52px; object-fit: cover; }
+.vr-info-in { padding: 12px 16px 18px; line-height: 1.55; font-size: 15px; }
+.vr-info-in h3 { margin: 2px 0 8px; font-size: 18px; color: var(--vr-accent); }
+.vr-info-in h5 { margin: 14px 0 6px; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--vr-accent); opacity: 0.85; }
+.vr-info-in p { margin: 0 0 8px; }
+.vr-info .hb { padding: 6px 0 6px 12px; margin: 0 0 8px; border-left: 2px solid var(--vr-accent); display: grid; gap: 2px; }
+.vr-info .hb p { margin: 0; }
+.vr-info .hb-han { font-size: 21px; line-height: 1.35; letter-spacing: 0.1em; color: #e6c88d; font-family: "Noto Serif TC", "PMingLiU", "MingLiU", serif; }
+.vr-info .hb-am { font-style: italic; }
+.vr-info .hb-nghia { opacity: 0.72; font-size: 0.95em; }
+@media (max-width: 700px) { .vr-info { top: auto; left: 8px; right: 8px; bottom: 76px; width: auto; max-height: 62%; } }
+
+.vr-light { position: absolute; inset: 0; z-index: 40; background: rgba(0, 0, 0, 0.92); display: grid; place-items: center; }
+.vr-light-khung { position: absolute; inset: 60px 64px 44px; display: flex; align-items: center; justify-content: center; }
+.vr-light img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.vr-light button { position: absolute; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.12); color: #fff; cursor: pointer; display: grid; place-items: center; }
+.vr-light-x { top: 12px; right: 12px; }
+.vr-light-prev { left: 12px; top: 50%; translate: 0 -50%; }
+.vr-light-next { right: 12px; top: 50%; translate: 0 -50%; }
+.vr-light-so { position: absolute; bottom: 14px; left: 50%; translate: -50% 0; font-size: 13px; opacity: 0.8; }
+.vr-info[hidden], .vr-light[hidden], .vr-light button[hidden] { display: none; }

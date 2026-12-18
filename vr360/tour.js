@@ -18,6 +18,7 @@ import { AutorotatePlugin } from "./lib/psv-autorotate-plugin.js";
 import { makeDiem } from "./diem-di-toi.js"; // điểm đi tới mẫu "Vòng Thiền" (Drake chọn 4/12/2026), dùng chung 3 web chùa
 import { senCheChan } from "./che-chan-may.js"; // đóa sen che chân máy ở đáy ảnh (Drake duyệt 4/12/2026), dùng chung 3 web chùa
 import { SITE, AREAS, SCENES, PLAN } from "./data.js";
+import { DAU, DAU_DIEM } from "./dau.js"; // dấu chấm than đã duyệt, sinh từ trang sửa dấu (sua-dau-thong-tin/dua-dau-len-web-phuoc-tuong.py)
 
 const BASE = new URL(".", import.meta.url).href;
 const url = (p) => new URL(p, BASE).href;
@@ -40,7 +41,36 @@ const ICON = {
   rotate: '<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/>',
   full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
   close: '<path d="M6 6l12 12M18 6 6 18"/>',
+  i: '<path d="M12 10.5v6.5M12 7.2v.1" stroke-width="2.6"/>',
+  prev: '<path d="m15 5-7 7 7 7"/>',
+  next: '<path d="m9 5 7 7-7 7"/>',
 };
+
+/* ---- dấu chấm than (điểm thông tin) ---- */
+const dauAnh = (n, nho) => url(`dau/${n}${nho ? "-t" : ""}.jpg`);
+function makeDau(sceneId, [id, yaw, pitch], many) {
+  const d = DAU[id];
+  return {
+    id: `${sceneId}__${id}`,
+    position: { yaw: deg(yaw), pitch: deg(pitch) },
+    html: `<span class="vr-dau${many ? " quiet" : ""}" data-dau="${id}" role="button" tabindex="0" aria-label="${esc(d.title)}"><span class="vr-dau-cham">${svg("i")}</span><span class="vr-dau-ten">${esc(d.title)}</span></span>`,
+    anchor: "center center",
+    zIndex: 20,
+    data: { dau: id },
+  };
+}
+// Nội dung: dòng "# ..." là tiêu đề nhỏ; dòng "§Hán|phiên âm|nghĩa" là một khối chữ Hán
+function richText(text) {
+  if (!text) return "";
+  return text.split("\n").map((t) => {
+    if (t.startsWith("# ")) return `<h5>${esc(t.slice(2))}</h5>`;
+    if (t.startsWith("§")) {
+      const [han, am, nghia] = t.slice(1).split("|");
+      return `<div class="hb">${han ? `<p class="hb-han" lang="zh-Hant">${esc(han)}</p>` : ""}${am ? `<p class="hb-am">${esc(am)}</p>` : ""}${nghia ? `<p class="hb-nghia">${esc(nghia)}</p>` : ""}</div>`;
+    }
+    return t.trim() ? `<p>${esc(t)}</p>` : "";
+  }).join("");
+}
 const svg = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
 
 // Góc nhìn: bề ngang khoảng 98 độ. Rộng hơn thì hai mép bị kéo dãn, xoay thấy cong và chóng mặt.
@@ -83,6 +113,8 @@ export function mountTour(root, { start } = {}) {
       <button type="button" data-act="full" aria-pressed="false" title="Toàn màn hình">${svg("full")}<span>Toàn màn hình</span></button>
     </div>
     <div class="vr-map" hidden><div class="vr-map-svg"></div><button type="button" class="vr-map-zoom">Toàn cảnh</button></div>
+    <div class="vr-info" hidden><button type="button" class="vr-info-x" data-act="info-close" aria-label="Đóng">${svg("close")}</button><div class="vr-info-body"></div></div>
+    <div class="vr-light" hidden><span class="vr-light-khung"></span><button type="button" class="vr-light-x" data-act="light-close" aria-label="Đóng">${svg("close")}</button><button type="button" class="vr-light-prev" data-act="light-prev" aria-label="Ảnh trước">${svg("prev")}</button><button type="button" class="vr-light-next" data-act="light-next" aria-label="Ảnh sau">${svg("next")}</button><span class="vr-light-so"></span></div>
     <div class="vr-list" hidden><div class="vr-list-head"><b>Các điểm 360°</b><button type="button" data-act="list-close" aria-label="Đóng">${svg("close")}</button></div><div class="vr-list-body"></div></div>`;
   const $ = (s) => root.querySelector(s);
   const view = $(".vr-view");
@@ -97,7 +129,7 @@ export function mountTour(root, { start } = {}) {
     name: sceneLabel(n),
     // xoay mọi ảnh về chung một hướng (hướng lên của sơ đồ), để qua điểm khác vẫn nhìn về đúng phía cũ
     sphereCorrection: { pan: deg(-n.head) },
-    markers: [senCheChan(url("sen-che-chan.webp"))],
+    markers: [senCheChan(url("sen-che-chan.webp")), ...(DAU_DIEM[n.id] || []).filter((x) => DAU[x[0]]).map((x, _, all) => makeDau(n.id, x, all.length > 4))],
     links: n.links.map((l, k) => {
       const place = linkPlace(n, l, fov.base);
       return { nodeId: l.to, position: { yaw: deg(l.at ? l.at[0] : l.az), pitch: deg(place.pitch) }, data: { ...place, k } };
@@ -212,9 +244,41 @@ export function mountTour(root, { start } = {}) {
   function showMap(on) { $(".vr-map").hidden = !on; press("map", on); if (on) buildMap(); }
   $(".vr-map-zoom").addEventListener("click", () => { mapWide = !mapWide; $(".vr-map-zoom").textContent = mapWide ? "Quanh đây" : "Toàn cảnh"; buildMap(); });
 
+  /* ---- khung thông tin của dấu + xem ảnh lớn ---- */
+  let dauMo = null, anhSo = 0;
+  function openDau(id) {
+    const d = DAU[id];
+    if (!d) return;
+    dauMo = id;
+    const im = d.imgs;
+    $(".vr-info-body").innerHTML = `
+      ${im.length ? `<button type="button" class="vr-info-ph${im[0].tall ? " tall" : ""}" data-anh="0"><img src="${dauAnh(im[0].n)}" alt="${esc(d.title)}"></button>` : ""}
+      ${im.length > 1 ? `<div class="vr-info-shots">${im.map((m, k) => `<button type="button" data-anh="${k}" aria-label="Xem ảnh ${k + 1}"><img src="${dauAnh(m.n, true)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
+      <div class="vr-info-in"><h3>${esc(d.title)}</h3>${richText(d.text)}</div>`;
+    $(".vr-info").hidden = false;
+    showList(false);
+  }
+  function closeDau() { $(".vr-info").hidden = true; dauMo = null; }
+  function showAnh(k) {
+    const im = DAU[dauMo]?.imgs;
+    if (!im?.length) return;
+    anhSo = (k + im.length) % im.length;
+    const L = $(".vr-light");
+    L.querySelector(".vr-light-khung").innerHTML = `<img src="${dauAnh(im[anhSo].n)}" alt="${esc(DAU[dauMo].title)} - ảnh ${anhSo + 1}">`;
+    L.querySelector(".vr-light-so").textContent = im.length > 1 ? `${anhSo + 1}/${im.length}` : "";
+    L.querySelectorAll(".vr-light-prev,.vr-light-next").forEach((b) => (b.hidden = im.length < 2));
+    L.hidden = false;
+  }
+  const markers = viewer.getPlugin(MarkersPlugin);
+  markers.addEventListener("select-marker", ({ marker }) => { if (marker.data?.dau) openDau(marker.data.dau); });
+  tour.addEventListener("node-changed", () => closeDau());
+
   /* ---- nút ---- */
   root.addEventListener("click", (e) => {
     const t = e.target;
+    const a = t.closest("[data-anh]");
+    if (a) return showAnh(+a.dataset.anh);
+    if (t.classList.contains("vr-light")) { $(".vr-light").hidden = true; return; }
     const g = t.closest("[data-go]");
     if (g) { if (innerWidth < 700) showList(false); return go(g.dataset.go); }
     const n = t.closest("[data-node]");
@@ -225,6 +289,10 @@ export function mountTour(root, { start } = {}) {
     switch (b.dataset.act) {
       case "list": return showList(!on);
       case "list-close": return showList(false);
+      case "info-close": return closeDau();
+      case "light-close": $(".vr-light").hidden = true; return;
+      case "light-prev": return showAnh(anhSo - 1);
+      case "light-next": return showAnh(anhSo + 1);
       case "map": return showMap(!on);
       case "rotate": return autorotate.toggle();
       case "full":
@@ -236,7 +304,10 @@ export function mountTour(root, { start } = {}) {
   document.addEventListener("fullscreenchange", () => press("full", document.fullscreenElement === root));
   root.addEventListener("keydown", (e) => {
     if ((e.key === "Enter" || e.key === " ") && e.target.classList?.contains("go")) { e.preventDefault(); go(e.target.dataset.to); }
-    if (e.key === "Escape") { showList(false); }
+    if ((e.key === "Enter" || e.key === " ") && e.target.dataset?.dau) { e.preventDefault(); openDau(e.target.dataset.dau); }
+    if (e.key === "Escape") { if (!$(".vr-light").hidden) { $(".vr-light").hidden = true; return; } if (dauMo) return closeDau(); showList(false); }
+    if (!$(".vr-light").hidden && e.key === "ArrowLeft") showAnh(anhSo - 1);
+    if (!$(".vr-light").hidden && e.key === "ArrowRight") showAnh(anhSo + 1);
   });
   addEventListener("hashchange", () => { const id = location.hash.slice(1); if (byId[id]) go(id); });
   if (innerWidth > 900) showMap(true);
