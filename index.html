@@ -2841,16 +2841,57 @@
         grid-template-columns: 1fr;
       }
 
+      /* Phone: no auto-run; swipe by hand, each frame follows its photo's shape. */
+      .marquee-row {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 20px;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+      }
+
+      .marquee-row::-webkit-scrollbar {
+        display: none;
+      }
+
+      .marquee-row .marquee-track {
+        animation: none;
+        will-change: auto;
+        gap: 12px;
+        padding: 0 20px;
+      }
+
       .marquee-card {
-        flex: 0 0 218px;
+        flex: 0 0 auto;
+        width: calc(220px * var(--ar, 0.667));
+        scroll-snap-align: start;
       }
 
-      .marquee-row--right .marquee-track {
-        animation-duration: 30s;
+      .marquee-card.is-copy {
+        display: none;
       }
 
-      .marquee-row--left .marquee-track {
-        animation-duration: 34s;
+      .marquee-card-frame {
+        height: 220px;
+        aspect-ratio: auto;
+      }
+
+      .marquee-zoom-icon {
+        right: 8px;
+        bottom: 8px;
+      }
+
+      .marquee-space-label {
+        display: none;
+      }
+
+      .marquee-card-title {
+        font-size: 0.92rem;
+      }
+
+      .exhibition-band::before,
+      .exhibition-band::after {
+        display: none;
       }
 
       .lightbox-stage {
@@ -3501,7 +3542,7 @@
       <ul style="margin:0; padding-left: 18px; display:flex; flex-direction:column; gap:10px; font-size:0.94rem;">
         <li data-i18n="guideItem1">Theo dõi hành trình từ Tổng quan, Dòng thời gian Lịch sử &amp; Bằng Di tích Quốc gia đến Không gian, Kiến trúc chi tiết và Giá trị Văn hóa – Tín ngưỡng.</li>
         <li data-i18n="guideItem2">Tại mục Kiến trúc chùa, bấm từng mục trục kiến trúc để xem chi tiết từng khu điện thờ và cổ vật tiêu biểu.</li>
-        <li data-i18n="guideItem3">Tại mục Các ảnh khác, hai hàng ảnh chạy liên tục ngược chiều; bấm bất kỳ ảnh nào để mở hộp xem ảnh tĩnh ngay trong trang.</li>
+        <li data-i18n="guideItem3">Tại mục Các ảnh khác, xem hai hàng ảnh (trên điện thoại thì vuốt ngang); bấm bất kỳ ảnh nào để mở hộp xem ảnh tĩnh ngay trong trang.</li>
         <li data-i18n="guideItem4">Dùng nút VI / EN ở góc phải thanh điều hướng để chuyển đổi song ngữ Việt – Anh bất cứ lúc nào.</li>
       </ul>
     </div>
@@ -4884,7 +4925,7 @@
           vrNoticeBody: "Chức năng tham quan thực tế ảo VR360 đang chờ bổ sung liên kết tour nhúng hoặc bộ ảnh toàn cảnh panorama 2:1 chính thức của Chùa Phước Tường (không dùng ảnh phẳng giả lập 360).",
           guideItem1: "Theo dõi hành trình từ Tổng quan, Dòng thời gian Lịch sử & Bằng Di tích Quốc gia đến Không gian, Kiến trúc chi tiết và Giá trị Văn hóa – Tín ngưỡng.",
           guideItem2: "Tại mục Kiến trúc chùa, bấm từng mục trục kiến trúc để xem chi tiết từng khu điện thờ và cổ vật tiêu biểu.",
-          guideItem3: "Tại mục Các ảnh khác, hai hàng ảnh chạy liên tục ngược chiều; bấm bất kỳ ảnh nào để mở hộp xem ảnh tĩnh ngay trong trang.",
+          guideItem3: "Tại mục Các ảnh khác, xem hai hàng ảnh (trên điện thoại thì vuốt ngang); bấm bất kỳ ảnh nào để mở hộp xem ảnh tĩnh ngay trong trang.",
           guideItem4: "Dùng nút VI / EN ở góc phải thanh điều hướng để chuyển đổi song ngữ Việt – Anh bất cứ lúc nào."
         },
         en: {
@@ -4999,7 +5040,7 @@
           vrNoticeBody: "The VR360 experience awaits an official interactive tour link or genuine 2:1 panoramic imagery (no simulated flat 360).",
           guideItem1: "Follow the journey from Overview, History & 1993 Heritage Recognition to Spaces, Architecture, and Cultural Values.",
           guideItem2: "In Architecture, select each structural zone to inspect architectural features and notable relics.",
-          guideItem3: "In Gallery, two nonstop opposite-moving rows showcase space photos; click any card to open the lightbox.",
+          guideItem3: "In Gallery, two rows showcase space photos (swipe sideways on phones); click any card to open the lightbox.",
           guideItem4: "Use the VI / EN toggle in the header anytime to switch languages."
         }
       };
@@ -5326,6 +5367,9 @@
 
         const img = document.createElement("img");
         img.alt = isEn ? photo.enTitle : photo.viTitle;
+        img.addEventListener("load", function () {
+          if (img.naturalHeight) btn.style.setProperty("--ar", (img.naturalWidth / img.naturalHeight).toFixed(3));
+        });
         applySmartImage(img, photo, photo.viTitle);
         frame.appendChild(img);
 
@@ -5363,15 +5407,19 @@
         marqueeTrackTop.innerHTML = "";
         marqueeTrackBottom.innerHTML = "";
 
-        [topPhotos, topPhotos].forEach(function (list) {
+        [topPhotos, topPhotos].forEach(function (list, copy) {
           list.forEach(function (p) {
-            marqueeTrackTop.appendChild(createMarqueeCard(p));
+            const card = createMarqueeCard(p);
+            if (copy) card.classList.add("is-copy");
+            marqueeTrackTop.appendChild(card);
           });
         });
 
-        [bottomPhotos, bottomPhotos].forEach(function (list) {
+        [bottomPhotos, bottomPhotos].forEach(function (list, copy) {
           list.forEach(function (p) {
-            marqueeTrackBottom.appendChild(createMarqueeCard(p));
+            const card = createMarqueeCard(p);
+            if (copy) card.classList.add("is-copy");
+            marqueeTrackBottom.appendChild(card);
           });
         });
       }
