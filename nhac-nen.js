@@ -35,7 +35,7 @@
     ctx = new C(); vol = ctx.createGain(); vol.gain.value = 0; vol.connect(ctx.destination);
   }
   function taiNhac() {
-    return (tep ||= fetch(d.nhac).then((r) => { if (!r.ok) throw new Error("nhac " + r.status); return r.arrayBuffer(); })
+    return (tep ||= fetch(d.nhac, { priority: "high" }).then((r) => { if (!r.ok) throw new Error("nhac " + r.status); return r.arrayBuffer(); })
       .then((b) => new Promise((ok, loi) => ctx.decodeAudioData(b, ok, loi)))
       .then((am) => {
         const n = ctx.createBufferSource(); n.buffer = am; n.loop = true; n.connect(vol);
