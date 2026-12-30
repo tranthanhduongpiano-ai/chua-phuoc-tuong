@@ -114,6 +114,7 @@
 .vr-info .hb-han { font-size: 21px; line-height: 1.35; letter-spacing: 0.1em; color: #e6c88d; font-family: "Noto Serif TC", "PMingLiU", "MingLiU", serif; }
 .vr-info .hb-am { font-style: italic; }
 .vr-info .hb-nghia { opacity: 0.72; font-size: 0.95em; }
+@media (min-width: 701px) { .vr-info { bottom: auto; max-height: calc(100% - 96px); } } /* dấu chỉ có ảnh thì khung co theo ảnh */
 @media (max-width: 700px) { .vr-info { top: auto; left: 8px; right: 8px; bottom: 76px; width: auto; max-height: 62%; } }
 
 .vr-light { position: absolute; inset: 0; z-index: 40; background: rgba(0, 0, 0, 0.92); display: grid; place-items: center; }
