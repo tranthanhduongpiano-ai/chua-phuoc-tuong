@@ -12,7 +12,7 @@
 @media (prefers-reduced-motion:reduce){.nhac-nut .song{animation:none!important}}@media print{.nhac-nut{display:none}}`;
   document.head.append(css);
 
-  const nuts = new Set(); let bat = false, am, ctx, vol, hen;
+  const nuts = new Set(); let bat = false, ctx, vol, hen, tep, dai = 0, lech = 0, moc = 0;
   const en = () => document.documentElement.lang === "en";
   function ve() {
     for (const b of nuts) {
@@ -27,31 +27,38 @@
     b.addEventListener("click", () => (bat ? tat() : mo())); b.addEventListener("pointerenter", ve); b.addEventListener("focus", ve);
     khung.append(b); nuts.add(b); ve();
   }
+  /* Phát bằng Web Audio: tải trọn tệp rồi mới phát, vì Cloudflare Pages không trả từng đoạn (206) nên thẻ audio có thể câm trên iPhone.
+     Tắt = nhỏ dần rồi ngưng đồng hồ của ctx, bật lại là chạy tiếp đúng chỗ. */
+  const C = window.AudioContext || window.webkitAudioContext;
   function dungAm() {
-    if (am) return;
-    am = new Audio(d.nhac); am.loop = true; am.preload = "auto";
-    const luu = kho.doc(); if (luu.giay) am.addEventListener("loadedmetadata", () => { am.currentTime = Math.min(luu.giay, am.duration - 1); }, { once: true });
-    // chỉnh to nhỏ qua Web Audio vì iPhone không cho đổi volume của thẻ audio
-    const C = window.AudioContext || window.webkitAudioContext;
-    if (C) { ctx = new C(); vol = ctx.createGain(); vol.gain.value = 0; ctx.createMediaElementSource(am).connect(vol).connect(ctx.destination); }
+    if (ctx) return;
+    ctx = new C(); vol = ctx.createGain(); vol.gain.value = 0; vol.connect(ctx.destination);
   }
+  function taiNhac() {
+    return (tep ||= fetch(d.nhac).then((r) => { if (!r.ok) throw new Error("nhac " + r.status); return r.arrayBuffer(); })
+      .then((b) => new Promise((ok, loi) => ctx.decodeAudioData(b, ok, loi)))
+      .then((am) => {
+        const n = ctx.createBufferSource(); n.buffer = am; n.loop = true; n.connect(vol);
+        dai = am.duration; lech = (kho.doc().giay || 0) % dai; moc = ctx.currentTime; n.start(0, lech);
+      }).catch((e) => { tep = null; throw e; }));
+  }
+  const luu = () => { if (dai) kho.ghi({ bat, giay: (lech + ctx.currentTime - moc) % dai }); else kho.ghi({ ...kho.doc(), bat }); };
   function len(dich, giay) {
-    if (!vol) { am.volume = dich; return; }
     const g = vol.gain, n = ctx.currentTime; g.cancelScheduledValues(n); g.setValueAtTime(g.value, n); g.linearRampToValueAtTime(dich, n + giay);
   }
   async function mo() {
-    dungAm(); clearTimeout(hen); bat = true; ve();
-    try { await Promise.all([ctx?.resume(), am.play()]); if (bat) len(1, 2.5); kho.ghi({ bat: true, giay: am.currentTime }); return true; }
-    catch (e) { if (e.name !== "AbortError") { bat = false; ve(); } return false; }
+    dungAm(); clearTimeout(hen); bat = true; ve(); luu();
+    try { ctx.resume(); await taiNhac(); if (bat) len(1, 2.5); }
+    catch (e) { console.warn(e); bat = false; ve(); luu(); }
   }
   function tat() {
-    bat = false; ve(); kho.ghi({ bat: false, giay: am.currentTime });
-    len(0, 1.5); hen = setTimeout(() => am.pause(), vol ? 1600 : 0);
+    bat = false; ve(); luu(); len(0, 1.5); clearTimeout(hen); hen = setTimeout(() => ctx.suspend(), 1700);
   }
-  addEventListener("pagehide", () => { if (am) kho.ghi({ bat, giay: am.currentTime }); if (am) am.pause(); });
-  addEventListener("pageshow", (e) => { if (e.persisted && am) { const l = kho.doc(); if (l.bat) mo(); else { bat = false; ve(); } } });
-  document.addEventListener("visibilitychange", () => { if (!am) return; if (document.hidden) am.pause(); else if (bat) am.play().catch(() => {}); });
+  addEventListener("pagehide", () => { if (ctx) { luu(); ctx.suspend(); } });
+  addEventListener("pageshow", (e) => { if (e.persisted && ctx) { if (kho.doc().bat) mo(); else { bat = false; ve(); } } });
+  document.addEventListener("visibilitychange", () => { if (!ctx) return; if (document.hidden) { luu(); ctx.suspend(); } else if (bat) ctx.resume(); });
 
+  if (!C) return;
   if (!("chiTour" in d)) nut(document.body, false);
   const T = d.tour && document.querySelector(d.tour);
   if (T) { // khung tour bị dựng lại mỗi lần mở nên phải gắn lại nút
@@ -60,9 +67,7 @@
   }
   // sang trang tour mà nhạc đang bật thì phát tiếp; trình duyệt chặn thì chờ lần chạm đầu
   if (kho.doc().bat) {
-    dungAm();
-    const cham = (e) => { if (!e.target.closest?.(".nhac-nut") && !bat) mo(); };
-    if (navigator.userActivation?.hasBeenActive || !navigator.userActivation) mo();
-    else { am.play().then(() => mo()).catch(() => addEventListener("pointerup", cham, { once: true })); }
+    mo();
+    addEventListener("pointerup", () => { if (bat && ctx.state !== "running") ctx.resume(); }, { once: true });
   }
 })();
