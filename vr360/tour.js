@@ -41,7 +41,7 @@ const ICON = {
   rotate: '<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/>',
   full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
   close: '<path d="M6 6l12 12M18 6 6 18"/>',
-  i: '<path d="M12 10.5v6.5M12 7.2v.1" stroke-width="2.6"/>',
+  i: '<path d="M12 12v5.8M12 6v.1" stroke-width="3.4"/>',
   prev: '<path d="m15 5-7 7 7 7"/>',
   next: '<path d="m9 5 7 7-7 7"/>',
 };
