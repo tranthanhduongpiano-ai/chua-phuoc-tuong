@@ -305,6 +305,9 @@ export function mountTour(root, { start } = {}) {
   root.addEventListener("keydown", (e) => {
     if ((e.key === "Enter" || e.key === " ") && e.target.classList?.contains("go")) { e.preventDefault(); go(e.target.dataset.to); }
     if ((e.key === "Enter" || e.key === " ") && e.target.dataset?.dau) { e.preventDefault(); openDau(e.target.dataset.dau); }
+  });
+  // nghe trên cả trang: bấm dấu bằng chuột thì con trỏ bàn phím không nằm trong khối tour
+  document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") { if (!$(".vr-light").hidden) { $(".vr-light").hidden = true; return; } if (dauMo) return closeDau(); showList(false); }
     if (!$(".vr-light").hidden && e.key === "ArrowLeft") showAnh(anhSo - 1);
     if (!$(".vr-light").hidden && e.key === "ArrowRight") showAnh(anhSo + 1);

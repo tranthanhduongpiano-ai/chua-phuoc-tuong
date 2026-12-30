@@ -2,9 +2,21 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://drive.google.com https://*.googleusercontent.com; connect-src 'self' data: blob:; media-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chùa Phước Tường — Di tích Kiến trúc Nghệ thuật Quốc gia</title>
-  <meta name="description" content="Không gian di sản số Chùa Phước Tường — Di tích Kiến trúc Nghệ thuật Quốc gia (QĐ số 43-VH/QĐ ngày 07/01/1993), TP. Hồ Chí Minh." />
+  <title>Chùa Phước Tường - Di tích Kiến trúc Nghệ thuật Quốc gia</title>
+  <meta name="description" content="Không gian di sản số Chùa Phước Tường - Di tích Kiến trúc Nghệ thuật Quốc gia (QĐ số 43-VH/QĐ ngày 07/01/1993), TP. Hồ Chí Minh." />
+
+  <link rel="canonical" href="https://chua-phuoc-tuong.pages.dev/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:url" content="https://chua-phuoc-tuong.pages.dev/" />
+  <meta property="og:title" content="Chùa Phước Tường - Di tích Kiến trúc Nghệ thuật Quốc gia" />
+  <meta property="og:description" content="Không gian di sản số Chùa Phước Tường - Di tích Kiến trúc Nghệ thuật Quốc gia (QĐ số 43-VH/QĐ ngày 07/01/1993), TP. Hồ Chí Minh." />
+  <meta property="og:image" content="https://chua-phuoc-tuong.pages.dev/assets/gate-hero-v2.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23f6f0e5'/%3E%3Cg fill='none' stroke='%2336271e' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 19c7 1 12-3 19-10 7 7 12 11 19 10l-5 5H10l-5-5Z'/%3E%3Cpath d='M13 25v15m22-15v15M20 40V29h8v11M9 40h30M7 44h34M24 5v4'/%3E%3C/g%3E%3C/svg%3E" />
 
   <!-- Google Fonts with full Vietnamese diacritics support -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -303,13 +315,19 @@
       transform: translateY(-12px);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s var(--ease-heritage);
+      visibility: hidden;
+      transition: opacity 0.25s ease, transform 0.25s var(--ease-heritage), visibility 0.25s;
     }
 
     .mobile-drawer.is-open {
       transform: translateY(0);
       opacity: 1;
       pointer-events: auto;
+      visibility: visible;
+    }
+
+    @media (min-width: 1081px) {
+      .mobile-drawer { display: none; }
     }
 
     .mobile-drawer a,
@@ -2963,6 +2981,7 @@
       .scenes-sticky { min-height: 0; }
     }
     #scenes { scroll-margin-top: var(--header-h); }
+    @media (max-width: 960px) { #overview, #history, #architecture, #culture, #gallery, #about { scroll-margin-top: 24px; } } /* nhãn mục không khuất dưới đầu trang */
     .scene-index { z-index: 3; }
     .scene-card[data-scene="baothapbuungoc"] .scene-card-media img { object-fit: cover !important; object-position: 54% 50% !important; aspect-ratio: 590 / 434 !important; height: auto !important; }
     #lightboxRichPanel:empty { display: none; }
@@ -2988,6 +3007,16 @@
     .welcome-photo{margin:0;}.welcome-photo img{width:100%;height:auto;display:block;border-radius:14px;}.welcome-photo figcaption{font-size:.82rem;color:var(--ink-muted);padding-top:12px;}
     .welcome-copy h3{font-family:var(--font-serif);font-size:clamp(1.5rem,2.5vw,2.1rem);font-weight:500;line-height:1.35;margin:8px 0 20px;}.welcome-copy p{font-size:.97rem;line-height:1.85;color:var(--ink-soft);margin:0 0 16px;}.welcome-detail{color:var(--accent-gold);font-size:26px;}
     .welcome-link{display:inline-flex;gap:20px;align-items:center;background:var(--wood-deep);color:var(--cream-bright);padding:13px 22px;border:0;font-family:inherit;font-size:inherit;cursor:pointer;border-radius:999px;text-decoration:none;margin:8px 0 16px;font-weight:600;}.welcome-link:hover{background:var(--wood-mid);}.welcome-copy .welcome-note{font-size:.8rem;color:var(--ink-muted);margin:0;}
+    /* Điện thoại hẹp: đầu trang vừa khung, nút trình đơn không bị cắt mép phải */
+    @media (max-width: 400px) {
+      .header-inner { gap: 8px; }
+      .brand { gap: 8px; }
+      .brand-name { font-size: 1.04rem; }
+      .brand-sub { font-size: 0.6rem; letter-spacing: 0.08em; }
+      .header-actions { gap: 6px; }
+      .lang-toggle { padding: 7px 10px; }
+    }
+    @media (max-width: 340px) { .brand-sub, .brand-mark { display: none; } }
     @media(max-width:760px){.visitor-welcome{grid-template-columns:1fr;gap:22px;border-radius:18px;}.welcome-copy h3{margin-top:0;}.welcome-detail{display:none;}}
   </style>
 </head>
@@ -2998,7 +3027,7 @@
   <!-- Header -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a href="#home" class="brand" aria-label="Chùa Phước Tường — Trang chủ">
+      <a href="#home" class="brand" aria-label="Chùa Phước Tường - Trang chủ">
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 19c7 1 12-3 19-10 7 7 12 11 19 10l-5 5H10l-5-5Z"/><path d="M9 15c1 3 3 4 5 4M39 15c-1 3-3 4-5 4M13 25v15m22-15v15M20 40V29h8v11M9 40h30M7 44h34M24 5v4"/></svg></span>
         <span class="brand-text">
           <span class="brand-name">Chùa Phước Tường</span>
@@ -3010,7 +3039,7 @@
         <a href="#overview" data-i18n="navOverview">Tổng quan</a>
         <a href="#history" data-i18n="navHistory">Lịch sử</a>
         <a href="#scenes" data-i18n="navScenes">Không gian</a>
-        <a href="#architecture" data-i18n="navArch">Kiến trúc</a>
+        <a href="#architecture" data-i18n="navArch">Nét đẹp chùa</a>
         <a href="#culture" data-i18n="navCulture">Văn hóa</a>
         <a href="#gallery" data-i18n="navGallery">Các ảnh khác</a>
         <button type="button" class="nav-vr-btn" id="vrBtnDesktop">
@@ -3041,10 +3070,10 @@
     <a href="#overview" data-i18n="navOverview">Tổng quan</a>
     <a href="#history" data-i18n="navHistory">Lịch sử</a>
     <a href="#scenes" data-i18n="navScenes">Không gian</a>
-    <a href="#architecture" data-i18n="navArch">Kiến trúc</a>
+    <a href="#architecture" data-i18n="navArch">Nét đẹp chùa</a>
     <a href="#culture" data-i18n="navCulture">Văn hóa</a>
     <a href="#gallery" data-i18n="navGallery">Các ảnh khác</a>
-    <a href="#about" data-i18n="navAbout">Về dự án</a>
+    <a href="#about" data-i18n="navAbout">Về chùa</a>
     <button type="button" id="vrBtnMobile">
       <span>VR360</span>
       
@@ -3054,7 +3083,7 @@
   <!-- HERO -->
   <section class="hero" id="home">
     <div class="hero-bg">
-      <img id="heroGateImg" alt="Cổng Chùa Phước Tường — Di tích Kiến trúc Nghệ thuật Quốc gia" />
+      <img id="heroGateImg" alt="Cổng Chùa Phước Tường - Di tích Kiến trúc Nghệ thuật Quốc gia" />
     </div>
     <div class="hero-scrim" aria-hidden="true"></div>
 
@@ -3107,7 +3136,7 @@
             </li>
             <li>
               <span class="fact-label" data-i18n="factSectLbl">Hệ phái</span>
-              <span class="fact-value" data-i18n="factSectVal">Bắc tông — Thiền phái Lâm Tế</span>
+              <span class="fact-value" data-i18n="factSectVal">Bắc tông - Thiền phái Lâm Tế</span>
             </li>
             <li>
               <span class="fact-label" data-i18n="factFounderLbl">Khai sơn</span>
@@ -3197,7 +3226,7 @@
           <span class="timeline-year">07 / 01 / 1993</span>
           <div class="timeline-card">
             <h3 data-i18n="tl5Title">Xếp hạng di tích quốc gia</h3>
-            <p data-i18n="tl5Desc">Bộ Văn hóa – Thông tin ban hành Quyết định số 43-VH/QĐ ngày 07 tháng 01 năm 1993 xếp hạng Chùa Phước Tường là di tích quốc gia.</p>
+            <p data-i18n="tl5Desc">Bộ Văn hóa - Thông tin ban hành Quyết định số 43-VH/QĐ ngày 07 tháng 01 năm 1993 xếp hạng Chùa Phước Tường là di tích quốc gia.</p>
           </div>
         </article>
       </div>
@@ -3222,7 +3251,7 @@
                   <circle cx="12" cy="12" r="3.2"></circle>
                 </svg>
                 <p class="artifact-pending-file">Bia Di tích Quốc gia</p>
-                <p class="artifact-pending-note" data-i18n="pendingPhotoHint">Đang tải ảnh gốc từ Google Drive...</p>
+                <p class="artifact-pending-note" data-i18n="pendingPhotoHint">Đang tải ảnh…</p>
               </div>
             </div>
             <figcaption class="artifact-meta">
@@ -3232,7 +3261,7 @@
               </div>
               <h4 class="artifact-name" data-i18n="plaqueTitle">Bia Di tích Kiến trúc Nghệ thuật Quốc gia</h4>
               <p class="artifact-desc" data-i18n="plaqueDesc">
-                Di tích Kiến trúc Nghệ thuật Quốc gia — Chùa Phước Tường · Quyết định xếp hạng của Bộ Văn hóa thông tin số 43-VH/QĐ ngày 07 tháng 01 năm 1993.
+                Di tích Kiến trúc Nghệ thuật Quốc gia - Chùa Phước Tường · Quyết định xếp hạng của Bộ Văn hóa thông tin số 43-VH/QĐ ngày 07 tháng 01 năm 1993.
               </p>
             </figcaption>
           </figure>
@@ -3247,7 +3276,7 @@
                   <circle cx="12" cy="12" r="3.2"></circle>
                 </svg>
                 <p class="artifact-pending-file">Bằng công nhận di tích</p>
-                <p class="artifact-pending-note" data-i18n="pendingPhotoHint">Đang tải ảnh gốc từ Google Drive...</p>
+                <p class="artifact-pending-note" data-i18n="pendingPhotoHint">Đang tải ảnh…</p>
               </div>
             </div>
             <figcaption class="artifact-meta">
@@ -3255,9 +3284,9 @@
                 <span class="artifact-badge" data-i18n="certBadge">BẰNG CÔNG NHẬN DI TÍCH</span>
                 
               </div>
-              <h4 class="artifact-name" data-i18n="certTitle">Bằng công nhận Di tích Lịch sử – Văn hóa</h4>
+              <h4 class="artifact-name" data-i18n="certTitle">Bằng công nhận Di tích Lịch sử - Văn hóa</h4>
               <p class="artifact-desc" data-i18n="certDesc">
-                Bằng công nhận do Bộ Văn hóa – Thông tin cấp cho Chùa Phước Tường (xã Tăng Nhơn Phú, huyện Thủ Đức, TP. Hồ Chí Minh) theo Quyết định số 43-VH/QĐ năm 1993.
+                Bằng công nhận do Bộ Văn hóa - Thông tin cấp cho Chùa Phước Tường (xã Tăng Nhơn Phú, huyện Thủ Đức, TP. Hồ Chí Minh) theo Quyết định số 43-VH/QĐ năm 1993.
               </p>
             </figcaption>
           </figure>
@@ -3300,7 +3329,7 @@
   <!-- 4. DETAILED ARCHITECTURE (#architecture) -->
   <section class="arch-section section-pad" id="architecture">
     <div class="container">
-      <div class="reveal-up"><p class="eyebrow" data-i18n="archEyebrow">NHỮNG GÓC NHÌN ĐẸP</p><h2 class="section-title" data-i18n="archTitle">Nét đẹp kiến trúc & cảnh chùa</h2><p class="section-lead" data-i18n="archLead">Mái ngói, hiên gỗ và cây xanh qua sáu góc ảnh được chọn. Bấm vào ảnh để xem lớn và đọc chú thích.</p></div>
+      <div class="reveal-up"><p class="eyebrow" data-i18n="archEyebrow">NHỮNG GÓC NHÌN ĐẸP</p><h2 class="section-title" data-i18n="archTitle">Nét đẹp kiến trúc &amp; cảnh chùa</h2><p class="section-lead" data-i18n="archLead">Mái ngói, hiên gỗ và cây xanh qua sáu góc ảnh được chọn. Bấm vào ảnh để xem lớn và đọc chú thích.</p></div>
       <div class="beauty-grid" id="beautyGrid"></div>
     </div>
   </section>
@@ -3310,27 +3339,21 @@
     <div class="container">
       <div class="reveal-up">
         <p class="eyebrow" data-i18n="cultureEyebrow">ĐỜI SỐNG TINH THẦN</p>
-        <h2 class="section-title" data-i18n="cultureTitle">Giá trị Văn hóa – Tín ngưỡng</h2>
-        <p class="section-lead" data-i18n="cultureLead">
-          Không chỉ là công trình di sản kiến trúc, Chùa Phước Tường còn là điểm tựa tâm linh, nơi kết nối truyền thống tín ngưỡng Nam Bộ với tinh thần từ bi phục vụ cộng đồng.
-        </p>
+        <h2 class="section-title" data-i18n="cultureTitle">Văn hóa và đời sống ở chùa</h2>
+        <p class="section-lead" data-i18n="cultureLead">Chùa không chỉ có những công trình và tượng thờ. Đây còn là nơi mọi người tìm sự bình yên, nhớ về gia đình và gặp gỡ nhau trong những dịp lễ.</p>
       </div>
 
       <div class="culture-grid">
         <article class="culture-card reveal-up">
           <span class="culture-num">01</span>
-          <h3 data-i18n="cul1Title">Giao thoa Phật giáo Bắc tông &amp; tín ngưỡng dân gian</h3>
-          <p data-i18n="cul1Desc">
-            Bên cạnh hệ thống thờ Phật theo truyền thống Thiền phái Lâm Tế, chùa còn phản ánh nét cởi mở đặc trưng của văn hóa Nam Bộ qua điện thờ Mẹ Sanh – Mẹ Độ, cầu bình an và phúc lành cho gia đạo.
-          </p>
+          <h3 data-i18n="cul1Title">Nơi gửi gắm mong ước bình an</h3>
+          <p data-i18n="cul1Desc">Người đến chùa thường thắp hương, lễ Phật và cầu mong những điều tốt lành cho bản thân, gia đình. Không gian yên tĩnh cũng là dịp để chậm lại và nghỉ ngơi trong tâm trí.</p>
         </article>
 
         <article class="culture-card reveal-up">
           <span class="culture-num">02</span>
-          <h3 data-i18n="cul2Title">Không gian lễ hội Phật giáo truyền thống</h3>
-          <p data-i18n="cul2Desc">
-            Vào các dịp rằm lớn, Đại lễ Phật Đản (rằm tháng Tư), lễ Vu Lan báo hiếu (rằm tháng Bảy) và lễ giỗ Tổ, đông đảo Phật tử và người dân địa phương tụ hội chiêm bái, nghe pháp trong không khí trang nghiêm.
-          </p>
+          <h3 data-i18n="cul2Title">Những dịp cùng nhau về chùa</h3>
+          <p data-i18n="cul2Desc">Vào ngày rằm, lễ Phật Đản hay Vu Lan, mọi người đến chùa lễ Phật, nghe giảng và gặp gỡ nhau. Vu Lan cũng là dịp nhắc nhớ công ơn cha mẹ và những người đã chăm sóc mình.</p>
         </article>
 
         <article class="culture-card reveal-up">
@@ -3362,7 +3385,7 @@
       <div class="gallery-header-row reveal-up">
         <div>
           <p class="eyebrow" data-i18n="galleryEyebrow">NHÌN GẦN HƠN</p>
-          <h2 class="section-title" data-i18n="galleryTitle">Những chi tiết được lưu giữ</h2>
+          <h2 class="section-title" data-i18n="galleryTitle">Các ảnh khác trong khuôn viên chùa</h2>
         </div>
 
       </div>
@@ -3390,7 +3413,7 @@
       <div class="reveal-up"><p class="eyebrow" data-i18n="aboutEyebrow">DI SẢN CHÙA PHƯỚC TƯỜNG</p><h2 class="section-title" data-i18n="aboutTitle">Lưu giữ &amp; lan tỏa di sản Chùa Phước Tường</h2></div>
       <div class="visitor-welcome">
         <figure class="welcome-photo"><img src="assets/luu-tru/14vNHU-CsZUxCeGvw-a13in4UEoLZkOFb.jpg" alt="Mái ngói và cây xanh trong sân Chùa Phước Tường"/><figcaption data-i18n="welcomePhotoCaption">Một góc sân xanh dưới mái chùa.</figcaption></figure>
-        <div class="welcome-copy"><span class="welcome-detail" aria-hidden="true">✧</span><h3 data-i18n="aboutBox1Title">Chậm lại, để thấy một nét xưa</h3><p data-i18n="aboutBox1P1"></p><p data-i18n="aboutBox1P2"></p><button type="button" class="welcome-link" id="welcomeVrBtn"><span data-i18n="welcomeButton">Tham quan VR360</span><span aria-hidden="true"> →</span></button><p class="welcome-note" data-i18n="welcomeNote"></p></div>
+        <div class="welcome-copy"><span class="welcome-detail" aria-hidden="true">✧</span><h3 data-i18n="aboutBox1Title">Chậm lại, để thấy một nét xưa</h3><p data-i18n="aboutBox1P1">Một mái ngói, một hàng cây hay nét chữ trên bia đều kể một phần câu chuyện của Chùa Phước Tường. Có những điều rất nhỏ, nhưng càng nhìn kỹ, ta càng thấy gần gũi.</p><p data-i18n="aboutBox1P2">Mời bạn ghé từng không gian, ngắm ảnh và đọc những lời giới thiệu ngắn. Mong rằng sau mỗi lần xem, bạn sẽ hiểu thêm về ngôi chùa và tìm được một góc mình yêu thích.</p><button type="button" class="welcome-link" id="welcomeVrBtn"><span data-i18n="welcomeButton">Tham quan VR360</span><span aria-hidden="true"> →</span></button><p class="welcome-note" data-i18n="welcomeNote">Bạn có thể chọn VI / EN trên thanh menu để đọc bằng tiếng Việt hoặc tiếng Anh.</p></div>
       </div>
     </div>
   </section>
@@ -3411,7 +3434,7 @@
     <div class="cd-modal-panel">
       <div class="cd-modal-head">
         <div>
-          <p class="cd-head-eyebrow" id="cdModalEyebrow">KHÔNG GIAN · TIỀN PHẬT — HẬU TỔ</p>
+          <p class="cd-head-eyebrow" id="cdModalEyebrow">KHÔNG GIAN · TIỀN PHẬT - HẬU TỔ</p>
           <h3 class="cd-head-title" id="cdModalTitle">Chánh điện</h3>
         </div>
         <div class="cd-head-actions">
@@ -3479,7 +3502,7 @@
             <!-- Hậu Tổ Pane (Awaiting photos) -->
             <div id="cdHauToPane" class="cd-hau-to-empty" style="display:none;">
               <span class="cd-hau-to-badge" id="cdHauToBadge">KHÔNG GIAN 02 · HẬU TỔ</span>
-              <h4 class="cd-hau-to-title" id="cdHauToTitle">Hậu Tổ — Sắp cập nhật</h4>
+              <h4 class="cd-hau-to-title" id="cdHauToTitle">Hậu Tổ - Sắp cập nhật</h4>
               <p class="cd-hau-to-desc" id="cdHauToDesc">
                 Khu vực thờ chư vị Tổ sư phía sau Chánh điện. Đang chờ ảnh tư liệu thật để bổ sung vào không gian này.
               </p>
@@ -3521,7 +3544,7 @@
   <!-- VR360 COMING SOON DIALOG -->
   <dialog id="vrDialog" class="dialog-small" aria-labelledby="vrDialogTitle">
     <div class="dialog-head">
-      <h3 class="dialog-title" id="vrDialogTitle">VR360 — Chùa Phước Tường</h3>
+      <h3 class="dialog-title" id="vrDialogTitle">VR360 - Chùa Phước Tường</h3>
       <button type="button" class="dialog-close" data-close-dialog="vrDialog" aria-label="Đóng">×</button>
     </div>
     <div class="dialog-body-pad">
@@ -3540,10 +3563,10 @@
     </div>
     <div class="dialog-body-pad">
       <ul style="margin:0; padding-left: 18px; display:flex; flex-direction:column; gap:10px; font-size:0.94rem;">
-        <li data-i18n="guideItem1">Theo dõi hành trình từ Tổng quan, Dòng thời gian Lịch sử &amp; Bằng Di tích Quốc gia đến Không gian, Kiến trúc chi tiết và Giá trị Văn hóa – Tín ngưỡng.</li>
-        <li data-i18n="guideItem2">Tại mục Kiến trúc chùa, bấm từng mục trục kiến trúc để xem chi tiết từng khu điện thờ và cổ vật tiêu biểu.</li>
+        <li data-i18n="guideItem1">Theo dõi hành trình từ Tổng quan, Dòng thời gian Lịch sử &amp; Bằng Di tích Quốc gia đến Không gian, Nét đẹp chùa và Văn hóa.</li>
+        <li data-i18n="guideItem2">Tại mục Không gian, bấm từng thẻ để xem bộ ảnh của từng khu; tại mục Nét đẹp chùa, bấm vào ảnh để xem lớn và đọc chú thích.</li>
         <li data-i18n="guideItem3">Tại mục Các ảnh khác, xem hai hàng ảnh (trên điện thoại thì vuốt ngang); bấm bất kỳ ảnh nào để mở hộp xem ảnh tĩnh ngay trong trang.</li>
-        <li data-i18n="guideItem4">Dùng nút VI / EN ở góc phải thanh điều hướng để chuyển đổi song ngữ Việt – Anh bất cứ lúc nào.</li>
+        <li data-i18n="guideItem4">Dùng nút VI / EN ở góc phải thanh điều hướng để chuyển đổi song ngữ Việt - Anh bất cứ lúc nào.</li>
       </ul>
     </div>
   </dialog>
@@ -3591,10 +3614,10 @@
           driveId: HERITAGE_DRIVE_IDS[1],
           preferDrive: true,
           resolvedSrc: "",
-          viTitle: "Bằng công nhận Di tích Lịch sử – Văn hóa",
-          viDesc: "Bằng công nhận Di tích Lịch sử – Văn hóa do Bộ Văn hóa – Thông tin cấp cho Chùa Phước Tường năm 1993.",
+          viTitle: "Bằng công nhận Di tích Lịch sử - Văn hóa",
+          viDesc: "Bằng công nhận Di tích Lịch sử - Văn hóa do Bộ Văn hóa - Thông tin cấp cho Chùa Phước Tường năm 1993.",
           enTitle: "Certificate of Historic-Cultural Heritage",
-          enDesc: "Official certificate issued by Vietnam's Ministry of Culture and Information in 1993."
+          enDesc: "Official certificate issued by Vietnam’s Ministry of Culture and Information in 1993."
         }
       };
 
@@ -3608,7 +3631,7 @@
     "enTag": "Bửu Ngọc Stupa",
     "viTitle": "Toàn cảnh Bảo tháp Cố Trưởng lão Hòa thượng Thích Bửu Ngọc",
     "enTitle": "Overview of the Bửu Ngọc memorial stupa",
-    "viDesc": "Bảo tháp tưởng niệm Hòa thượng Thích Bửu Ngọc (1916–1994), pháp húy Hồng Diệp, đời thứ 40 dòng Thiền Lâm Tế, Viện chủ Tổ đình Phước Tường.",
+    "viDesc": "Bảo tháp tưởng niệm Hòa thượng Thích Bửu Ngọc (1916-1994), pháp húy Hồng Diệp, đời thứ 40 dòng Thiền Lâm Tế, Viện chủ Tổ đình Phước Tường.",
     "enDesc": "Overview of the Bửu Ngọc memorial stupa."
   },
   {
@@ -3641,7 +3664,7 @@
     "enTag": "Bửu Ngọc Stupa",
     "viTitle": "Văn bia chữ Hán tưởng niệm Hòa thượng Thích Bửu Ngọc",
     "enTitle": "Chinese memorial inscription",
-    "viDesc": "Chữ Hán, phiên âm Hán–Việt và dịch nghĩa được trình bày bên dưới.",
+    "viDesc": "Chữ Hán, phiên âm Hán-Việt và dịch nghĩa được trình bày bên dưới.",
     "enDesc": "Chinese text, Sino-Vietnamese reading and translation are shown below.",
     "richType": "stele-buungoc"
   },
@@ -3722,20 +3745,20 @@
     "enMeaning": "The Elder Venerable Bửu Ngọc, Dharma name Hồng Diệp, 40th generation of the Lâm Tế lineage at Phước Tường."
   },
   {
-    "pos": "Cột nhỏ bên phải — ngày sinh",
+    "pos": "Cột nhỏ bên phải - ngày sinh",
     "enPos": "Birth inscription",
     "han": "出世丙辰年二月十五日午時 · 1916",
     "phonetic": "Xuất thế Bính Thìn niên, nhị nguyệt thập ngũ nhật, Ngọ thời.",
-    "meaning": "Sinh vào giờ Ngọ (11–13 giờ), ngày 15 tháng 2 năm Bính Thìn; năm sinh ghi kèm là 1916.",
-    "enMeaning": "Born during the Ngọ hour (11 am–1 pm), on the 15th day of the second lunar month, Bính Thìn (1916)."
+    "meaning": "Sinh vào giờ Ngọ (11-13 giờ), ngày 15 tháng 2 năm Bính Thìn; năm sinh ghi kèm là 1916.",
+    "enMeaning": "Born during the Ngọ hour (11 am-1 pm), on the 15th day of the second lunar month, Bính Thìn (1916)."
   },
   {
-    "pos": "Cột nhỏ bên trái — ngày viên tịch",
+    "pos": "Cột nhỏ bên trái - ngày viên tịch",
     "enPos": "Passing inscription",
     "han": "圓寂癸酉年十一月二十五日申時 · 1993",
     "phonetic": "Viên tịch Quý Dậu niên, thập nhất nguyệt nhị thập ngũ nhật, Thân thời.",
-    "meaning": "Viên tịch giờ Thân (15–17 giờ), ngày 25 tháng 11 năm Quý Dậu. 1993 là năm âm lịch Quý Dậu; bia tiếng Việt ghi ngày dương lịch tương ứng 06/01/1994.",
-    "enMeaning": "Passed away during the Thân hour (3–5 pm), on the 25th day of the 11th lunar month, Quý Dậu. The Vietnamese stele gives the Gregorian date as January 6, 1994."
+    "meaning": "Viên tịch giờ Thân (15-17 giờ), ngày 25 tháng 11 năm Quý Dậu. 1993 là năm âm lịch Quý Dậu; bia tiếng Việt ghi ngày dương lịch tương ứng 06/01/1994.",
+    "enMeaning": "Passed away during the Thân hour (3-5 pm), on the 25th day of the 11th lunar month, Quý Dậu. The Vietnamese stele gives the Gregorian date as January 6, 1994."
   },
   {
     "pos": "Câu đối bên phải",
@@ -3746,8 +3769,8 @@
     "enMeaning": "Precious sutras proclaim the Four Noble Truths; realization of suchness shines like the red sun. The initial character Bảo recalls the monk’s name."
   },
   {
-    "pos": "Câu đối bên trái — có chữ bị che",
-    "enPos": "Left couplet — an obscured character",
+    "pos": "Câu đối bên trái - có chữ bị che",
+    "enPos": "Left couplet - an obscured character",
     "han": "玉偈演三乘結集靈□成貝葉",
     "phonetic": "Ngọc kệ diễn tam thừa, kết tập linh [chữ bị che] thành bối diệp.",
     "meaning": "Kệ ngọc diễn giảng ba thừa, kết tập lời thiêng thành kinh lá bối (dịch ý phần đọc được). □ là chữ bị đầu rồng che trong ảnh, chưa xác định chắc chắn.",
@@ -3755,8 +3778,8 @@
   }
 ];
       const PHAP_AN_LOCAL = {"1bK-v1hD-KnBVkqzEPp2rdOwsoZrCxPFe":"assets/phap-an/IMG_1722.JPG","1rnZrelvdfJV_H0uAS9-h23Pq_5KXqfQq":"assets/phap-an/IMG_1724.JPG","1rNxkiSdxwEJEoDcnY4ojxIL_cKoCcjaH":"assets/phap-an/IMG_1723.JPG","1LedU8cm7kpCjxRGnvbHyIowCcoovvsXX":"assets/phap-an/IMG_1715.JPG"};
-      const PHAP_AN_PHOTOS = [{"id":"phapan-1722","num":"01","driveId":"1bK-v1hD-KnBVkqzEPp2rdOwsoZrCxPFe","viTag":"Bảo tháp Pháp Ấn","enTag":"Pháp Ấn Stupa","viTitle":"Toàn cảnh Bảo tháp Cố Hòa thượng Thích Pháp Ấn","enTitle":"Overview of the Pháp Ấn memorial stupa","viDesc":"Nguyên Trụ trì Tổ đình Chùa Phước Tường; pháp húy Như Quới (Như Quý), tự Bửu Quý, hiệu Pháp Ấn.","enDesc":"Memorial stupa of the former abbot of Phước Tường."},{"id":"phapan-1724","num":"02","driveId":"1rnZrelvdfJV_H0uAS9-h23Pq_5KXqfQq","viTag":"Bảo tháp Pháp Ấn","enTag":"Pháp Ấn Stupa","viTitle":"Mặt trước bảo tháp Pháp Ấn","enTitle":"Front of the stupa","viDesc":"Tư liệu kiến trúc bảo tháp Cố Hòa thượng Thích Pháp Ấn.","enDesc":"Memorial stupa of the former abbot of Phước Tường."},{"id":"phapan-1723","num":"03","driveId":"1rNxkiSdxwEJEoDcnY4ojxIL_cKoCcjaH","viTag":"Bảo tháp Pháp Ấn","enTag":"Pháp Ấn Stupa","viTitle":"Dấu ấn truyền thừa — văn bia và kệ Thiền tông","enTitle":"Lineage in stone — inscriptions and Zen verses","viDesc":"Văn bia ghi tên, dòng truyền thừa và ngày tháng của Hòa thượng. Bên dưới là phiên âm và diễn giải phần thông tin đọc được, cùng hai bài kệ Thiền tông đối chiếu từ sách.","enDesc":"The inscription records the monk’s name, lineage and dates. Legible passages are explained below, with two Zen verses checked against reference texts.","richType":"stele-phapan","frameType":"phapan","cropClass":"crop-phapan"},{"id":"phapan-1715","num":"04","driveId":"1LedU8cm7kpCjxRGnvbHyIowCcoovvsXX","viTag":"Bảo tháp Pháp Ấn","enTag":"Pháp Ấn Stupa","viTitle":"Mặt sau bảo tháp Pháp Ấn","enTitle":"Rear of the stupa","viDesc":"Tư liệu kiến trúc bảo tháp Cố Hòa thượng Thích Pháp Ấn.","enDesc":"Memorial stupa of the former abbot of Phước Tường."}];
-      const PHAP_AN_TRANS_ROWS = [{"pos":"Danh hiệu Tổ đình","enPos":"Temple name","han":"福祥","phonetic":"Phước Tường.","meaning":"Danh hiệu Tổ đình Chùa Phước Tường.","enMeaning":"Name of Phước Tường Patriarchal Pagoda."},{"pos":"Dòng truyền thừa","enPos":"Central lineage inscription","han":"臨濟正宗三十九世 上法下印 諱如貴","phonetic":"Lâm Tế chính tông tam thập cửu thế, thượng Pháp hạ Ấn, húy Như Quý (Như Quới).","meaning":"Hòa thượng Pháp Ấn, pháp húy Như Quới, thuộc đời thứ 39 dòng Thiền Lâm Tế chính tông. Theo tiểu sử, Ngài có pháp tự Bửu Quý.","enMeaning":"Venerable Pháp Ấn, Dharma name Như Quới, belongs to the 39th generation of the Lâm Tế lineage. Biographical sources also record the name Bửu Quý."},{"pos":"Ngày sinh","enPos":"Birth date","han":"元生戊子年六月初一日","phonetic":"Nguyên sinh Mậu Tý niên, lục nguyệt sơ nhất nhật.","meaning":"Sinh ngày mùng 1 tháng 6 âm lịch năm Mậu Tý (1888).","enMeaning":"Born on the first day of the sixth lunar month, Mậu Tý (1888)."},{"pos":"Cột viên tịch","enPos":"Passing inscription","han":"寂于丙戌年十月初七日亥時","phonetic":"Tịch vu Bính Tuất niên, thập nguyệt sơ thất nhật, Hợi thời.","meaning":"Viên tịch vào giờ Hợi (21–23 giờ), ngày mùng 7 tháng 10 âm lịch năm Bính Tuất (1946).","enMeaning":"Passed away in the Hợi hour (9–11 pm), on the seventh day of the tenth lunar month, Bính Tuất (1946). Date cross-checked against Giác Ngộ."},{"pos":"Kệ mặt bên trái — bản đối chiếu","enPos":"Left verse — reference text","han":"法本法無法 · 無法法亦法 · 今付無法時 · 法法何曾法","phonetic":"Pháp bản pháp vô pháp; vô pháp pháp diệc pháp; kim phó vô pháp thời; pháp pháp hà tằng pháp.","meaning":"Pháp vốn không có hình tướng cố định; trao truyền pháp cũng không phải trao một thứ để chấp giữ. Bài kệ trong truyền thống Thiền tông gắn với việc Đức Phật truyền pháp cho Ma-ha Ca-diếp. Toàn văn đối chiếu theo sách.","enMeaning":"Dharma is originally no fixed dharma; no-dharma too is dharma. In transmitting no-dharma, what dharma was ever fixed? Traditionally attributed to the Buddha’s transmission to Mahākāśyapa. Complete reference text, not a claim that every character is legible in the photograph."},{"pos":"Kệ mặt bên phải — bản đối chiếu","enPos":"Right verse — reference text","han":"心自本來心 · 本心非有法 · 有法有本心 · 非心非本法","phonetic":"Tâm tự bản lai tâm; bản tâm phi hữu pháp; hữu pháp hữu bản tâm; phi tâm phi bản pháp.","meaning":"Tâm vốn là tâm xưa nay, không thể nắm giữ bằng một pháp cố định. Bài kệ nhắc người học không chấp vào cả tâm lẫn pháp; theo truyền thống gắn với Tổ Ưu-ba-cúc-đa. Toàn văn đối chiếu theo sách.","enMeaning":"Mind is originally the original mind; original mind contains no fixed dharma. With dharma there is original mind; neither mind nor original dharma. Traditionally associated with Upagupta, fourth in the 28 Indian patriarchs. Complete reference text with restorations distinguished from the photograph."}];
+      const PHAP_AN_PHOTOS = [{"id":"phapan-1722","num":"01","driveId":"1bK-v1hD-KnBVkqzEPp2rdOwsoZrCxPFe","viTag":"Bảo tháp Pháp Ấn","enTag":"Pháp Ấn Stupa","viTitle":"Toàn cảnh Bảo tháp Cố Hòa thượng Thích Pháp Ấn","enTitle":"Overview of the Pháp Ấn memorial stupa","viDesc":"Nguyên Trụ trì Tổ đình Chùa Phước Tường; pháp húy Như Quới (Như Quý), tự Bửu Quý, hiệu Pháp Ấn.","enDesc":"Memorial stupa of the former abbot of Phước Tường."},{"id":"phapan-1724","num":"02","driveId":"1rnZrelvdfJV_H0uAS9-h23Pq_5KXqfQq","viTag":"Bảo tháp Pháp Ấn","enTag":"Pháp Ấn Stupa","viTitle":"Mặt trước bảo tháp Pháp Ấn","enTitle":"Front of the stupa","viDesc":"Tư liệu kiến trúc bảo tháp Cố Hòa thượng Thích Pháp Ấn.","enDesc":"Memorial stupa of the former abbot of Phước Tường."},{"id":"phapan-1723","num":"03","driveId":"1rNxkiSdxwEJEoDcnY4ojxIL_cKoCcjaH","viTag":"Bảo tháp Pháp Ấn","enTag":"Pháp Ấn Stupa","viTitle":"Dấu ấn truyền thừa - văn bia và kệ Thiền tông","enTitle":"Lineage in stone - inscriptions and Zen verses","viDesc":"Văn bia ghi tên, dòng truyền thừa và ngày tháng của Hòa thượng. Bên dưới là phiên âm và diễn giải phần thông tin đọc được, cùng hai bài kệ Thiền tông đối chiếu từ sách.","enDesc":"The inscription records the monk’s name, lineage and dates. Legible passages are explained below, with two Zen verses checked against reference texts.","richType":"stele-phapan","frameType":"phapan","cropClass":"crop-phapan"},{"id":"phapan-1715","num":"04","driveId":"1LedU8cm7kpCjxRGnvbHyIowCcoovvsXX","viTag":"Bảo tháp Pháp Ấn","enTag":"Pháp Ấn Stupa","viTitle":"Mặt sau bảo tháp Pháp Ấn","enTitle":"Rear of the stupa","viDesc":"Tư liệu kiến trúc bảo tháp Cố Hòa thượng Thích Pháp Ấn.","enDesc":"Memorial stupa of the former abbot of Phước Tường."}];
+      const PHAP_AN_TRANS_ROWS = [{"pos":"Danh hiệu Tổ đình","enPos":"Temple name","han":"福祥","phonetic":"Phước Tường.","meaning":"Danh hiệu Tổ đình Chùa Phước Tường.","enMeaning":"Name of Phước Tường Patriarchal Pagoda."},{"pos":"Dòng truyền thừa","enPos":"Central lineage inscription","han":"臨濟正宗三十九世 上法下印 諱如貴","phonetic":"Lâm Tế chính tông tam thập cửu thế, thượng Pháp hạ Ấn, húy Như Quý (Như Quới).","meaning":"Hòa thượng Pháp Ấn, pháp húy Như Quới, thuộc đời thứ 39 dòng Thiền Lâm Tế chính tông. Theo tiểu sử, Ngài có pháp tự Bửu Quý.","enMeaning":"Venerable Pháp Ấn, Dharma name Như Quới, belongs to the 39th generation of the Lâm Tế lineage. Biographical sources also record the name Bửu Quý."},{"pos":"Ngày sinh","enPos":"Birth date","han":"元生戊子年六月初一日","phonetic":"Nguyên sinh Mậu Tý niên, lục nguyệt sơ nhất nhật.","meaning":"Sinh ngày mùng 1 tháng 6 âm lịch năm Mậu Tý (1888).","enMeaning":"Born on the first day of the sixth lunar month, Mậu Tý (1888)."},{"pos":"Cột viên tịch","enPos":"Passing inscription","han":"寂于丙戌年十月初七日亥時","phonetic":"Tịch vu Bính Tuất niên, thập nguyệt sơ thất nhật, Hợi thời.","meaning":"Viên tịch vào giờ Hợi (21-23 giờ), ngày mùng 7 tháng 10 âm lịch năm Bính Tuất (1946).","enMeaning":"Passed away in the Hợi hour (9-11 pm), on the seventh day of the tenth lunar month, Bính Tuất (1946). Date cross-checked against Giác Ngộ."},{"pos":"Kệ mặt bên trái - bản đối chiếu","enPos":"Left verse - reference text","han":"法本法無法 · 無法法亦法 · 今付無法時 · 法法何曾法","phonetic":"Pháp bản pháp vô pháp; vô pháp pháp diệc pháp; kim phó vô pháp thời; pháp pháp hà tằng pháp.","meaning":"Pháp vốn không có hình tướng cố định; trao truyền pháp cũng không phải trao một thứ để chấp giữ. Bài kệ trong truyền thống Thiền tông gắn với việc Đức Phật truyền pháp cho Ma-ha Ca-diếp. Toàn văn đối chiếu theo sách.","enMeaning":"Dharma is originally no fixed dharma; no-dharma too is dharma. In transmitting no-dharma, what dharma was ever fixed? Traditionally attributed to the Buddha’s transmission to Mahākāśyapa. Complete reference text, not a claim that every character is legible in the photograph."},{"pos":"Kệ mặt bên phải - bản đối chiếu","enPos":"Right verse - reference text","han":"心自本來心 · 本心非有法 · 有法有本心 · 非心非本法","phonetic":"Tâm tự bản lai tâm; bản tâm phi hữu pháp; hữu pháp hữu bản tâm; phi tâm phi bản pháp.","meaning":"Tâm vốn là tâm xưa nay, không thể nắm giữ bằng một pháp cố định. Bài kệ nhắc người học không chấp vào cả tâm lẫn pháp; theo truyền thống gắn với Tổ Ưu-ba-cúc-đa. Toàn văn đối chiếu theo sách.","enMeaning":"Mind is originally the original mind; original mind contains no fixed dharma. With dharma there is original mind; neither mind nor original dharma. Traditionally associated with Upagupta, fourth in the 28 Indian patriarchs. Complete reference text with restorations distinguished from the photograph."}];
       const EXTRA_LOCAL = {"1Ems0LzvsS3yYXNORKE5GsEpRjdSXed9p":"IMG_1749.JPG","1zYEYvATgrwaNxDnDZ1VRPtNpZw3dpikq":"IMG_1738.JPG","1ILCD0IW5jOUX0q2uRnz-_LnT4lKRsO1u":"IMG_1759.JPG"};
       const SCENES = [
   {
@@ -3765,7 +3788,7 @@
     "modalType": "congchua",
     "viName": "Cổng chùa",
     "enName": "Pagoda Gate (Cổng chùa)",
-    "viDesc": "Cổng Tam quan Chùa Phước Tường, mặt trước, mặt sau và bia tiểu sử – tri ân công đức trùng tu.",
+    "viDesc": "Cổng Tam quan Chùa Phước Tường, mặt trước, mặt sau và bia tiểu sử - tri ân công đức trùng tu.",
     "enDesc": "Tam Quan gateway of Phuoc Tuong Pagoda, front and rear views, and historical plaques."
   },
   {
@@ -3830,8 +3853,8 @@
     "modalType": "baothapphochieu",
     "viName": "Bảo tháp Cố Trưởng lão Hòa thượng Thích Phổ Chiếu",
     "enName": "Stupa of Late Most Ven. Thích Phổ Chiếu",
-    "viDesc": "Bảo tháp tôn trí Giác linh Cố Trưởng lão Hòa thượng Thích Phổ Chiếu (1938–2013), Trưởng Tông môn Tổ đình Linh Nguyên – Phước Tường, Viện chủ Chùa Đại Hạnh.",
-    "enDesc": "Memorial stupa of Late Most Venerable Thích Phổ Chiếu (1938–2013), Head of the Linh Nguyên – Phước Tường Patriarchal Lineage and Abbot of Đại Hạnh Pagoda."
+    "viDesc": "Bảo tháp tôn trí Giác linh Cố Trưởng lão Hòa thượng Thích Phổ Chiếu (1938-2013), Trưởng Tông môn Tổ đình Linh Nguyên - Phước Tường, Viện chủ Chùa Đại Hạnh.",
+    "enDesc": "Memorial stupa of Late Most Venerable Thích Phổ Chiếu (1938-2013), Head of the Linh Nguyên - Phước Tường Patriarchal Lineage and Abbot of Đại Hạnh Pagoda."
   },
   {
     "id": "baothapbuungoc",
@@ -3839,8 +3862,8 @@
     "modalType": "baothapbuungoc",
     "viName": "Bảo tháp Cố Trưởng lão Hòa thượng Thích Bửu Ngọc",
     "enName": "Stupa of Late Most Ven. Thích Bửu Ngọc",
-    "viDesc": "Bảo tháp tưởng niệm Hòa thượng Thích Bửu Ngọc (1916–1994), pháp húy Hồng Diệp, đời thứ 40 dòng Thiền Lâm Tế, Viện chủ Tổ đình Phước Tường.",
-    "enDesc": "Memorial stupa of Late Venerable Thích Bửu Ngọc (1916–1994), Dharma name Hồng Diệp, 40th generation of the Lâm Tế lineage."
+    "viDesc": "Bảo tháp tưởng niệm Hòa thượng Thích Bửu Ngọc (1916-1994), pháp húy Hồng Diệp, đời thứ 40 dòng Thiền Lâm Tế, Viện chủ Tổ đình Phước Tường.",
+    "enDesc": "Memorial stupa of Late Venerable Thích Bửu Ngọc (1916-1994), Dharma name Hồng Diệp, 40th generation of the Lâm Tế lineage."
   },
   {
     "id": "baothapphapan",
@@ -4001,8 +4024,8 @@
           enTag: "Four Great Bodhisattvas",
           viTitle: "Bồ Tát Di Lặc",
           enTitle: "Bodhisattva Maitreya (Bồ Tát Di Lặc)",
-          viDesc: "Bồ Tát Di Lặc (tiếng Phạn: Maitreya, nghĩa là 'Từ Thị' — lòng từ ái) được tôn kính là vị Phật sẽ xuất hiện trong tương lai, kế tiếp Đức Phật Thích Ca Mâu Ni. Ngài là biểu tượng của niềm vui an lạc, sự bao dung và tinh thần hòa ái.",
-          enDesc: "Bodhisattva Maitreya (Sanskrit for 'Loving-Kindness') is revered as the future Buddha succeeding Shakyamuni. He represents serene joy, generosity, and goodwill."
+          viDesc: "Bồ Tát Di Lặc (tiếng Phạn: Maitreya, nghĩa là ‘Từ Thị’ - lòng từ ái) được tôn kính là vị Phật sẽ xuất hiện trong tương lai, kế tiếp Đức Phật Thích Ca Mâu Ni. Ngài là biểu tượng của niềm vui an lạc, sự bao dung và tinh thần hòa ái.",
+          enDesc: "Bodhisattva Maitreya (Sanskrit for ‘Loving-Kindness’) is revered as the future Buddha succeeding Shakyamuni. He represents serene joy, generosity, and goodwill."
         },
         {
           id: "tdbt-02",
@@ -4014,8 +4037,8 @@
           enTag: "Four Great Bodhisattvas",
           viTitle: "Bồ Tát Phổ Hiền",
           enTitle: "Bodhisattva Samantabhadra (Bồ Tát Phổ Hiền)",
-          viDesc: "Bồ Tát Phổ Hiền (tiếng Phạn: Samantabhadra) là biểu tượng của 'Đại Hạnh' — tức tinh thần đưa hiểu biết đúng đắn vào hành động thiết thực và bền bỉ. Nổi tiếng với mười hạnh nguyện lớn trong Kinh Hoa Nghiêm (làm việc thiện, tôn trọng người hiền, giúp ích cho đời), Ngài đại diện cho lối sống nói đi đôi với làm.",
-          enDesc: "Bodhisattva Samantabhadra symbolizes 'Great Practice'—turning wisdom into steady, practical action. Renowned for the Ten Great Vows in the Avatamsaka Sutra, he represents integrity and kindness in daily deeds."
+          viDesc: "Bồ Tát Phổ Hiền (tiếng Phạn: Samantabhadra) là biểu tượng của ‘Đại Hạnh’ - tức tinh thần đưa hiểu biết đúng đắn vào hành động thiết thực và bền bỉ. Nổi tiếng với mười hạnh nguyện lớn trong Kinh Hoa Nghiêm (làm việc thiện, tôn trọng người hiền, giúp ích cho đời), Ngài đại diện cho lối sống nói đi đôi với làm.",
+          enDesc: "Bodhisattva Samantabhadra symbolizes ‘Great Practice’ - turning wisdom into steady, practical action. Renowned for the Ten Great Vows in the Avatamsaka Sutra, he represents integrity and kindness in daily deeds."
         },
         {
           id: "tdbt-03",
@@ -4027,8 +4050,8 @@
           enTag: "Four Great Bodhisattvas",
           viTitle: "Bồ Tát Quán Thế Âm (Quan Âm)",
           enTitle: "Bodhisattva Avalokiteshvara (Bồ Tát Quan Âm)",
-          viDesc: "Bồ Tát Quán Thế Âm (tiếng Phạn: Avalokiteshvara, nghĩa là 'đấng lắng nghe âm thanh của thế gian') là biểu tượng tiêu biểu nhất cho 'Đại Từ Đại Bi' — lòng yêu thương, sự thấu cảm và sẵn lòng chở che khi con người gặp khó khăn, hoạn nạn. Hình tượng Ngài rất gần gũi trong đời sống văn hóa Việt Nam.",
-          enDesc: "Bodhisattva Avalokiteshvara (literally 'the one who hears the cries of the world') is the foremost symbol of Great Compassion—empathy, care, and readiness to comfort those in distress."
+          viDesc: "Bồ Tát Quán Thế Âm (tiếng Phạn: Avalokiteshvara, nghĩa là ‘đấng lắng nghe âm thanh của thế gian’) là biểu tượng tiêu biểu nhất cho ‘Đại Từ Đại Bi’ - lòng yêu thương, sự thấu cảm và sẵn lòng chở che khi con người gặp khó khăn, hoạn nạn. Hình tượng Ngài rất gần gũi trong đời sống văn hóa Việt Nam.",
+          enDesc: "Bodhisattva Avalokiteshvara (literally ‘the one who hears the cries of the world’) is the foremost symbol of Great Compassion - empathy, care, and readiness to comfort those in distress."
         },
         {
           id: "tdbt-04",
@@ -4040,8 +4063,8 @@
           enTag: "Four Great Bodhisattvas",
           viTitle: "Bồ Tát Văn Thù Sư Lợi (Văn Thù)",
           enTitle: "Bodhisattva Manjushri (Bồ Tát Văn Thù)",
-          viDesc: "Bồ Tát Văn Thù Sư Lợi (tiếng Phạn: Manjushri, nghĩa là 'Diệu Đức' — đức hạnh tốt đẹp) là biểu tượng của 'Đại Trí', tức trí tuệ sáng suốt và tỉnh thức. Trí tuệ này giúp con người nhìn nhận đúng bản chất sự việc, vượt qua lầm lạc và phiền muộn để sống minh mẫn, bình an.",
-          enDesc: "Bodhisattva Manjushri (Sanskrit for 'Gentle Glory') embodies 'Great Wisdom'—clear insight and mindful understanding that helps people see reality clearly and move beyond confusion toward inner peace."
+          viDesc: "Bồ Tát Văn Thù Sư Lợi (tiếng Phạn: Manjushri, nghĩa là ‘Diệu Đức’ - đức hạnh tốt đẹp) là biểu tượng của ‘Đại Trí’, tức trí tuệ sáng suốt và tỉnh thức. Trí tuệ này giúp con người nhìn nhận đúng bản chất sự việc, vượt qua lầm lạc và phiền muộn để sống minh mẫn, bình an.",
+          enDesc: "Bodhisattva Manjushri (Sanskrit for ‘Gentle Glory’) embodies ‘Great Wisdom’ - clear insight and mindful understanding that helps people see reality clearly and move beyond confusion toward inner peace."
         }
       ];
 
@@ -4062,7 +4085,7 @@
           enTag: "Pure Land Pavilion · Three Sages",
           viTitle: "Đức Phật A Di Đà",
           enTitle: "Amitabha Buddha (Đức Phật A Di Đà)",
-          viDesc: "Đức Phật A Di Đà (nghĩa là Vô Lượng Quang — ánh sáng vô biên và Vô Lượng Thọ — tuổi thọ vô lượng) là giáo chủ cõi Tây Phương Cực Lạc. Ngài là biểu tượng của lòng từ bi rộng mở, ánh sáng giác ngộ và sự tiếp dẫn chúng sinh hướng về đời sống an vui, thanh tịnh.",
+          viDesc: "Đức Phật A Di Đà (nghĩa là Vô Lượng Quang - ánh sáng vô biên và Vô Lượng Thọ - tuổi thọ vô lượng) là giáo chủ cõi Tây Phương Cực Lạc. Ngài là biểu tượng của lòng từ bi rộng mở, ánh sáng giác ngộ và sự tiếp dẫn chúng sinh hướng về đời sống an vui, thanh tịnh.",
           enDesc: "Amitabha Buddha (meaning Infinite Light and Infinite Life) presides over the Western Pure Land of Ultimate Bliss. He embodies boundless compassion, luminous awakening, and peaceful refuge."
         },
         {
@@ -4075,7 +4098,7 @@
           enTag: "Pure Land Pavilion · Three Sages",
           viTitle: "Bồ Tát Quán Thế Âm",
           enTitle: "Bodhisattva Avalokiteshvara (Bồ Tát Quán Thế Âm)",
-          viDesc: "Bồ Tát Quán Thế Âm là một trong hai vị đại Bồ Tát thị giả bên Đức Phật A Di Đà (hợp thành Tây Phương Tam Thánh). Danh hiệu của Ngài nghĩa là đấng lắng nghe âm thanh của thế gian, tiêu biểu cho Đại Từ Đại Bi — sự thấu cảm và sẵn lòng chở che khi con người gặp khó khăn, hoạn nạn.",
+          viDesc: "Bồ Tát Quán Thế Âm là một trong hai vị đại Bồ Tát thị giả bên Đức Phật A Di Đà (hợp thành Tây Phương Tam Thánh). Danh hiệu của Ngài nghĩa là đấng lắng nghe âm thanh của thế gian, tiêu biểu cho Đại Từ Đại Bi - sự thấu cảm và sẵn lòng chở che khi con người gặp khó khăn, hoạn nạn.",
           enDesc: "Bodhisattva Avalokiteshvara stands beside Amitabha Buddha as one of the Three Sages of the Western Pure Land. Symbolizing Great Compassion, Avalokiteshvara represents deep empathy and readiness to comfort those in distress."
         },
         {
@@ -4168,8 +4191,8 @@
     "enhanceClass": "photo-altar-enhance",
     "viTag": "Tịnh Độ Đạo Tràng · Ta Bà Tam Thánh",
     "enTag": "Pure Land Hall · Three Sages of Saha",
-    "viTitle": "Bồ Tát Quán Thế Âm – Đức Phật Thích Ca Mâu Ni – Bồ Tát Địa Tạng Vương",
-    "enTitle": "Bodhisattva Avalokiteshvara – Shakyamuni Buddha – Bodhisattva Ksitigarbha",
+    "viTitle": "Bồ Tát Quán Thế Âm - Đức Phật Thích Ca Mâu Ni - Bồ Tát Địa Tạng Vương",
+    "enTitle": "Bodhisattva Avalokiteshvara - Shakyamuni Buddha - Bodhisattva Ksitigarbha",
     "viDesc": "Đây là nơi tụng kinh và niệm Phật. Nhìn từ trái sang phải, bàn thờ có tượng Bồ Tát Quán Thế Âm, Đức Phật Thích Ca và Bồ Tát Địa Tạng Vương.",
     "enDesc": "Tịnh Độ Đạo Tràng (Pure Land Chanting Hall) is the sanctuary where monastics and devotees gather for sutra recitation, Buddha-mindfulness chanting, and merit dedication. Arranged from left to right on the main altar are the Three Sages of the Saha World: Bodhisattva Avalokiteshvara (Great Compassion), Shakyamuni Buddha (Awakened Wisdom and Teacher of the Dharma), and Bodhisattva Ksitigarbha (Great Vow and Filial Devotion)."
   },
@@ -4197,7 +4220,7 @@
     "viTitle": "Bồ Tát Quán Thế Âm",
     "enTitle": "Bodhisattva Avalokiteshvara (Bồ Tát Quán Thế Âm)",
     "viDesc": "Tượng Bồ Tát Quán Thế Âm ở bên trái khi nhìn vào bàn thờ. Hình tượng gắn với lòng thương người, sự lắng nghe và giúp đỡ người đang gặp khó khăn.",
-    "enDesc": "Enshrined on the left side of the altar, Bodhisattva Avalokiteshvara appears in white robes and a jeweled veil holding a willow branch and pure-water vase atop a lotus throne. Embodying Great Compassion—the readiness to hear and relieve the cries of the world—Avalokiteshvara inspires kindness, empathy, and gentle refuge for practitioners in the Pure Land chanting hall."
+    "enDesc": "Enshrined on the left side of the altar, Bodhisattva Avalokiteshvara appears in white robes and a jeweled veil holding a willow branch and pure-water vase atop a lotus throne. Embodying Great Compassion - the readiness to hear and relieve the cries of the world - Avalokiteshvara inspires kindness, empathy, and gentle refuge for practitioners in the Pure Land chanting hall."
   },
   {
     "id": "tddt-04",
@@ -4232,9 +4255,9 @@
     "viTag": "Bảo tháp Tổ sư · Toàn cảnh",
     "enTag": "Patriarchal Stupa · Overview",
     "viTitle": "Toàn cảnh Bảo tháp Cố Trưởng lão Hòa thượng Thích Phổ Chiếu",
-    "enTitle": "Overview — Stupa of Late Most Ven. Thích Phổ Chiếu",
-    "viDesc": "Cố Trưởng lão Hòa thượng Thích Phổ Chiếu (pháp húy Nhật Viên / tự Nhựt Viên, thế danh Đoàn Văn Ngàn), đời thứ 41 dòng Thiền Lâm Tế — vị tôn túc có nhiều đóng góp cho Giáo hội Phật giáo Việt Nam và Tông môn Tổ đình Linh Nguyên – Phước Tường.",
-    "enDesc": "Late Most Venerable Thích Phổ Chiếu (Dharma name Nhật Viên, lay name Đoàn Văn Ngàn), 41st generation of the Lâm Tế Zen lineage, deeply revered for his service to the Vietnam Buddhist Sangha and the Linh Nguyên – Phước Tường Patriarchal Lineage."
+    "enTitle": "Overview - Stupa of Late Most Ven. Thích Phổ Chiếu",
+    "viDesc": "Cố Trưởng lão Hòa thượng Thích Phổ Chiếu (pháp húy Nhật Viên / tự Nhựt Viên, thế danh Đoàn Văn Ngàn), đời thứ 41 dòng Thiền Lâm Tế - vị tôn túc có nhiều đóng góp cho Giáo hội Phật giáo Việt Nam và Tông môn Tổ đình Linh Nguyên - Phước Tường.",
+    "enDesc": "Late Most Venerable Thích Phổ Chiếu (Dharma name Nhật Viên, lay name Đoàn Văn Ngàn), 41st generation of the Lâm Tế Zen lineage, deeply revered for his service to the Vietnam Buddhist Sangha and the Linh Nguyên - Phước Tường Patriarchal Lineage."
   },
   {
     "id": "btpc-02",
@@ -4509,8 +4532,8 @@
     "row": "top",
     "viTitle": "Bàn thờ dưới vòm đan tre",
     "enTitle": "Altar beneath woven bamboo",
-    "viDesc": "Bàn thờ dưới vòm đan tre — một góc ảnh trong khuôn viên Chùa Phước Tường.",
-    "enDesc": "Altar beneath woven bamboo — a view within Phước Tường Pagoda."
+    "viDesc": "Bàn thờ dưới vòm đan tre - một góc ảnh trong khuôn viên Chùa Phước Tường.",
+    "enDesc": "Altar beneath woven bamboo - a view within Phước Tường Pagoda."
   },
   {
     "id": "khac-2",
@@ -4519,8 +4542,8 @@
     "row": "top",
     "viTitle": "Mái lá giữa bóng cây",
     "enTitle": "Thatched roof in the shade",
-    "viDesc": "Mái lá giữa bóng cây — một góc ảnh trong khuôn viên Chùa Phước Tường.",
-    "enDesc": "Thatched roof in the shade — a view within Phước Tường Pagoda."
+    "viDesc": "Mái lá giữa bóng cây - một góc ảnh trong khuôn viên Chùa Phước Tường.",
+    "enDesc": "Thatched roof in the shade - a view within Phước Tường Pagoda."
   },
   {
     "id": "khac-3",
@@ -4529,8 +4552,8 @@
     "row": "top",
     "viTitle": "Chậu sen trước dãy nhà mái ngói",
     "enTitle": "Lotus pot before a tiled-roof building",
-    "viDesc": "Chậu sen trước dãy nhà mái ngói — một góc ảnh trong khuôn viên Chùa Phước Tường.",
-    "enDesc": "Lotus pot before a tiled-roof building — a view within Phước Tường Pagoda."
+    "viDesc": "Chậu sen trước dãy nhà mái ngói - một góc ảnh trong khuôn viên Chùa Phước Tường.",
+    "enDesc": "Lotus pot before a tiled-roof building - a view within Phước Tường Pagoda."
   },
   {
     "id": "khac-4",
@@ -4539,8 +4562,8 @@
     "row": "top",
     "viTitle": "Góc nghỉ bằng gỗ trong sân",
     "enTitle": "Wooden resting corner",
-    "viDesc": "Góc nghỉ bằng gỗ trong sân — một góc ảnh trong khuôn viên Chùa Phước Tường.",
-    "enDesc": "Wooden resting corner — a view within Phước Tường Pagoda."
+    "viDesc": "Góc nghỉ bằng gỗ trong sân - một góc ảnh trong khuôn viên Chùa Phước Tường.",
+    "enDesc": "Wooden resting corner - a view within Phước Tường Pagoda."
   },
   {
     "id": "khac-5",
@@ -4549,8 +4572,8 @@
     "row": "top",
     "viTitle": "Bánh xe gỗ dưới bóng tre",
     "enTitle": "Wooden wheel beneath bamboo",
-    "viDesc": "Bánh xe gỗ dưới bóng tre — một góc ảnh trong khuôn viên Chùa Phước Tường.",
-    "enDesc": "Wooden wheel beneath bamboo — a view within Phước Tường Pagoda."
+    "viDesc": "Bánh xe gỗ dưới bóng tre - một góc ảnh trong khuôn viên Chùa Phước Tường.",
+    "enDesc": "Wooden wheel beneath bamboo - a view within Phước Tường Pagoda."
   },
   {
     "id": "khac-6",
@@ -4559,8 +4582,8 @@
     "row": "top",
     "viTitle": "Bảo tháp nhỏ giữa cây xanh",
     "enTitle": "Small stupa among the trees",
-    "viDesc": "Bảo tháp nhỏ giữa cây xanh — một góc ảnh trong khuôn viên Chùa Phước Tường.",
-    "enDesc": "Small stupa among the trees — a view within Phước Tường Pagoda."
+    "viDesc": "Bảo tháp nhỏ giữa cây xanh - một góc ảnh trong khuôn viên Chùa Phước Tường.",
+    "enDesc": "Small stupa among the trees - a view within Phước Tường Pagoda."
   },
   {
     "id": "khac-7",
@@ -4569,8 +4592,8 @@
     "row": "top",
     "viTitle": "Cổng cổ dẫn vào vườn tháp",
     "enTitle": "Old gateway into the stupa garden",
-    "viDesc": "Cổng cổ dẫn vào vườn tháp — một góc ảnh trong khuôn viên Chùa Phước Tường.",
-    "enDesc": "Old gateway into the stupa garden — a view within Phước Tường Pagoda."
+    "viDesc": "Cổng cổ dẫn vào vườn tháp - một góc ảnh trong khuôn viên Chùa Phước Tường.",
+    "enDesc": "Old gateway into the stupa garden - a view within Phước Tường Pagoda."
   },
   {
     "id": "khac-8",
@@ -4579,8 +4602,8 @@
     "row": "top",
     "viTitle": "Tượng hổ bên lối đi",
     "enTitle": "Tiger statue beside the path",
-    "viDesc": "Tượng hổ bên lối đi — một góc ảnh trong khuôn viên Chùa Phước Tường.",
-    "enDesc": "Tiger statue beside the path — a view within Phước Tường Pagoda."
+    "viDesc": "Tượng hổ bên lối đi - một góc ảnh trong khuôn viên Chùa Phước Tường.",
+    "enDesc": "Tiger statue beside the path - a view within Phước Tường Pagoda."
   },
   {
     "id": "khac-9",
@@ -4589,8 +4612,8 @@
     "row": "top",
     "viTitle": "Góc vườn dưới hàng cau",
     "enTitle": "Garden beneath the palms",
-    "viDesc": "Góc vườn dưới hàng cau — một góc ảnh trong khuôn viên Chùa Phước Tường.",
-    "enDesc": "Garden beneath the palms — a view within Phước Tường Pagoda."
+    "viDesc": "Góc vườn dưới hàng cau - một góc ảnh trong khuôn viên Chùa Phước Tường.",
+    "enDesc": "Garden beneath the palms - a view within Phước Tường Pagoda."
   },
   {
     "id": "khac-10",
@@ -4599,8 +4622,8 @@
     "row": "top",
     "viTitle": "Bàn ghế tre giữa sân chùa",
     "enTitle": "Bamboo furniture in the courtyard",
-    "viDesc": "Bàn ghế tre giữa sân chùa — một góc ảnh trong khuôn viên Chùa Phước Tường.",
-    "enDesc": "Bamboo furniture in the courtyard — a view within Phước Tường Pagoda."
+    "viDesc": "Bàn ghế tre giữa sân chùa - một góc ảnh trong khuôn viên Chùa Phước Tường.",
+    "enDesc": "Bamboo furniture in the courtyard - a view within Phước Tường Pagoda."
   },
   {
     "id": "khac-11",
@@ -4609,8 +4632,8 @@
     "row": "bottom",
     "viTitle": "Cánh quạt chuối xòe trong nắng",
     "enTitle": "Fan-shaped leaves in sunlight",
-    "viDesc": "Cánh quạt chuối xòe trong nắng — một góc ảnh trong khuôn viên Chùa Phước Tường.",
-    "enDesc": "Fan-shaped leaves in sunlight — a view within Phước Tường Pagoda."
+    "viDesc": "Cánh quạt chuối xòe trong nắng - một góc ảnh trong khuôn viên Chùa Phước Tường.",
+    "enDesc": "Fan-shaped leaves in sunlight - a view within Phước Tường Pagoda."
   },
   {
     "id": "khac-12",
@@ -4619,8 +4642,8 @@
     "row": "bottom",
     "viTitle": "Mái lá bên hàng rào",
     "enTitle": "Thatched roof beside a fence",
-    "viDesc": "Mái lá bên hàng rào — một góc ảnh trong khuôn viên Chùa Phước Tường.",
-    "enDesc": "Thatched roof beside a fence — a view within Phước Tường Pagoda."
+    "viDesc": "Mái lá bên hàng rào - một góc ảnh trong khuôn viên Chùa Phước Tường.",
+    "enDesc": "Thatched roof beside a fence - a view within Phước Tường Pagoda."
   },
   {
     "id": "khac-13",
@@ -4629,8 +4652,8 @@
     "row": "bottom",
     "viTitle": "Lối đi giữa các bảo tháp",
     "enTitle": "Path between memorial stupas",
-    "viDesc": "Lối đi giữa các bảo tháp — một góc ảnh trong khuôn viên Chùa Phước Tường.",
-    "enDesc": "Path between memorial stupas — a view within Phước Tường Pagoda."
+    "viDesc": "Lối đi giữa các bảo tháp - một góc ảnh trong khuôn viên Chùa Phước Tường.",
+    "enDesc": "Path between memorial stupas - a view within Phước Tường Pagoda."
   },
   {
     "id": "khac-14",
@@ -4639,8 +4662,8 @@
     "row": "bottom",
     "viTitle": "Hình tượng rồng trang trí bên chậu cây",
     "enTitle": "Dragon ornament beside a planter",
-    "viDesc": "Hình tượng rồng trang trí bên chậu cây — một góc ảnh trong khuôn viên Chùa Phước Tường.",
-    "enDesc": "Dragon ornament beside a planter — a view within Phước Tường Pagoda."
+    "viDesc": "Hình tượng rồng trang trí bên chậu cây - một góc ảnh trong khuôn viên Chùa Phước Tường.",
+    "enDesc": "Dragon ornament beside a planter - a view within Phước Tường Pagoda."
   },
   {
     "id": "khac-15",
@@ -4649,8 +4672,8 @@
     "row": "bottom",
     "viTitle": "Trang kinh trong ánh sáng dịu",
     "enTitle": "A scripture page in soft light",
-    "viDesc": "Trang kinh trong ánh sáng dịu — một góc ảnh trong khuôn viên Chùa Phước Tường.",
-    "enDesc": "A scripture page in soft light — a view within Phước Tường Pagoda."
+    "viDesc": "Trang kinh trong ánh sáng dịu - một góc ảnh trong khuôn viên Chùa Phước Tường.",
+    "enDesc": "A scripture page in soft light - a view within Phước Tường Pagoda."
   },
   {
     "id": "khac-16",
@@ -4659,8 +4682,8 @@
     "row": "bottom",
     "viTitle": "Chuông treo trong gian nhà",
     "enTitle": "Hanging bell inside the hall",
-    "viDesc": "Chuông treo trong gian nhà — một góc ảnh trong khuôn viên Chùa Phước Tường.",
-    "enDesc": "Hanging bell inside the hall — a view within Phước Tường Pagoda."
+    "viDesc": "Chuông treo trong gian nhà - một góc ảnh trong khuôn viên Chùa Phước Tường.",
+    "enDesc": "Hanging bell inside the hall - a view within Phước Tường Pagoda."
   },
   {
     "id": "khac-17",
@@ -4669,8 +4692,8 @@
     "row": "bottom",
     "viTitle": "Tượng Quan Âm giữa vườn xanh",
     "enTitle": "Avalokiteshvara in the garden",
-    "viDesc": "Tượng Quan Âm giữa vườn xanh — một góc ảnh trong khuôn viên Chùa Phước Tường.",
-    "enDesc": "Avalokiteshvara in the garden — a view within Phước Tường Pagoda."
+    "viDesc": "Tượng Quan Âm giữa vườn xanh - một góc ảnh trong khuôn viên Chùa Phước Tường.",
+    "enDesc": "Avalokiteshvara in the garden - a view within Phước Tường Pagoda."
   },
   {
     "id": "khac-18",
@@ -4679,8 +4702,8 @@
     "row": "bottom",
     "viTitle": "Lối hiên và khóm cây trước nhà",
     "enTitle": "Veranda and garden plants",
-    "viDesc": "Lối hiên và khóm cây trước nhà — một góc ảnh trong khuôn viên Chùa Phước Tường.",
-    "enDesc": "Veranda and garden plants — a view within Phước Tường Pagoda."
+    "viDesc": "Lối hiên và khóm cây trước nhà - một góc ảnh trong khuôn viên Chùa Phước Tường.",
+    "enDesc": "Veranda and garden plants - a view within Phước Tường Pagoda."
   },
   {
     "id": "khac-19",
@@ -4689,8 +4712,8 @@
     "row": "bottom",
     "viTitle": "Lối vào dưới những chiếc nón lá",
     "enTitle": "Entrance beneath hanging conical hats",
-    "viDesc": "Lối vào dưới những chiếc nón lá — một góc ảnh trong khuôn viên Chùa Phước Tường.",
-    "enDesc": "Entrance beneath hanging conical hats — a view within Phước Tường Pagoda."
+    "viDesc": "Lối vào dưới những chiếc nón lá - một góc ảnh trong khuôn viên Chùa Phước Tường.",
+    "enDesc": "Entrance beneath hanging conical hats - a view within Phước Tường Pagoda."
   },
   {
     "id": "khac-20",
@@ -4699,8 +4722,8 @@
     "row": "bottom",
     "viTitle": "Sân chùa nhìn từ phía cổng",
     "enTitle": "Courtyard seen from the entrance",
-    "viDesc": "Sân chùa nhìn từ phía cổng — một góc ảnh trong khuôn viên Chùa Phước Tường.",
-    "enDesc": "Courtyard seen from the entrance — a view within Phước Tường Pagoda."
+    "viDesc": "Sân chùa nhìn từ phía cổng - một góc ảnh trong khuôn viên Chùa Phước Tường.",
+    "enDesc": "Courtyard seen from the entrance - a view within Phước Tường Pagoda."
   }
 ];
 
@@ -4842,7 +4865,7 @@
           factAddrLbl: "Địa chỉ",
           factAddrVal: "Số 13/32 đường Lã Xuân Oai, phường Tăng Nhơn Phú, TP. Hồ Chí Minh",
           factSectLbl: "Hệ phái",
-          factSectVal: "Bắc tông — Thiền phái Lâm Tế",
+          factSectVal: "Bắc tông - Thiền phái Lâm Tế",
           factFounderLbl: "Khai sơn",
           factFounderVal: "Tổ Linh Quang Phật Chiếu, đời 35 phái Lâm Tế (khoảng năm 1741)",
           factAreaLbl: "Khuôn viên",
@@ -4863,16 +4886,16 @@
           tl4Title: "Trùng tu cổng tam quan",
           tl4Desc: "Theo bảng tri ân tại cổng, năm 1932 cụ Quan huyện Nguyễn Văn Giác cùng bà con Phật tử trùng tu cổng tam quan; năm 2018 cổng được trùng tu, tôn tạo lại.",
           tl5Title: "Xếp hạng di tích quốc gia",
-          tl5Desc: "Bộ Văn hóa – Thông tin ban hành Quyết định số 43-VH/QĐ ngày 07 tháng 01 năm 1993 xếp hạng Chùa Phước Tường là di tích quốc gia.",
+          tl5Desc: "Bộ Văn hóa - Thông tin ban hành Quyết định số 43-VH/QĐ ngày 07 tháng 01 năm 1993 xếp hạng Chùa Phước Tường là di tích quốc gia.",
           recEyebrow: "TƯ LIỆU XẾP HẠNG QUỐC GIA",
           recTitle: "Bia Di tích & Bằng công nhận năm 1993",
-          pendingPhotoHint: "Đang tải ảnh gốc từ Google Drive...",
+          pendingPhotoHint: "Đang tải ảnh…",
           plaqueBadge: "BIA ĐÁ CÔNG NHẬN DI TÍCH",
           plaqueTitle: "Bia Di tích Kiến trúc Nghệ thuật Quốc gia",
-          plaqueDesc: "Di tích Kiến trúc Nghệ thuật Quốc gia — Chùa Phước Tường · Quyết định xếp hạng của Bộ Văn hóa thông tin số 43-VH/QĐ ngày 07 tháng 01 năm 1993.",
+          plaqueDesc: "Di tích Kiến trúc Nghệ thuật Quốc gia - Chùa Phước Tường · Quyết định xếp hạng của Bộ Văn hóa thông tin số 43-VH/QĐ ngày 07 tháng 01 năm 1993.",
           certBadge: "BẰNG CÔNG NHẬN DI TÍCH",
-          certTitle: "Bằng công nhận Di tích Lịch sử – Văn hóa",
-          certDesc: "Bằng công nhận do Bộ Văn hóa – Thông tin cấp cho Chùa Phước Tường (xã Tăng Nhơn Phú, huyện Thủ Đức, TP. Hồ Chí Minh) theo Quyết định số 43-VH/QĐ năm 1993.",
+          certTitle: "Bằng công nhận Di tích Lịch sử - Văn hóa",
+          certDesc: "Bằng công nhận do Bộ Văn hóa - Thông tin cấp cho Chùa Phước Tường (xã Tăng Nhơn Phú, huyện Thủ Đức, TP. Hồ Chí Minh) theo Quyết định số 43-VH/QĐ năm 1993.",
           scenesEyebrow: "HÀNH TRÌNH KHÔNG GIAN",
           scenesTitle: "Các không gian của chùa",
           scenesLead: "Bước chậm qua Chánh điện, lối cổng cổ, cụm kiến trúc đá và những mảng chạm khắc lưu dấu thời gian. Bấm vào từng thẻ để xem bộ ảnh của không gian đó.",
@@ -4923,10 +4946,10 @@
           openOriginal: "Mở ảnh gốc ↗",
           vrNoticeHead: "Sắp có / Chưa cập nhật",
           vrNoticeBody: "Chức năng tham quan thực tế ảo VR360 đang chờ bổ sung liên kết tour nhúng hoặc bộ ảnh toàn cảnh panorama 2:1 chính thức của Chùa Phước Tường (không dùng ảnh phẳng giả lập 360).",
-          guideItem1: "Theo dõi hành trình từ Tổng quan, Dòng thời gian Lịch sử & Bằng Di tích Quốc gia đến Không gian, Kiến trúc chi tiết và Giá trị Văn hóa – Tín ngưỡng.",
-          guideItem2: "Tại mục Kiến trúc chùa, bấm từng mục trục kiến trúc để xem chi tiết từng khu điện thờ và cổ vật tiêu biểu.",
+          guideItem1: "Theo dõi hành trình từ Tổng quan, Dòng thời gian Lịch sử & Bằng Di tích Quốc gia đến Không gian, Nét đẹp chùa và Văn hóa.",
+          guideItem2: "Tại mục Không gian, bấm từng thẻ để xem bộ ảnh của từng khu; tại mục Nét đẹp chùa, bấm vào ảnh để xem lớn và đọc chú thích.",
           guideItem3: "Tại mục Các ảnh khác, xem hai hàng ảnh (trên điện thoại thì vuốt ngang); bấm bất kỳ ảnh nào để mở hộp xem ảnh tĩnh ngay trong trang.",
-          guideItem4: "Dùng nút VI / EN ở góc phải thanh điều hướng để chuyển đổi song ngữ Việt – Anh bất cứ lúc nào."
+          guideItem4: "Dùng nút VI / EN ở góc phải thanh điều hướng để chuyển đổi song ngữ Việt - Anh bất cứ lúc nào."
         },
         en: {
           brandSub: "DIGITAL HERITAGE SPACE",
@@ -4957,7 +4980,7 @@
           factAddrLbl: "Address",
           factAddrVal: "13/32 La Xuan Oai St., Tang Nhon Phu Ward, Ho Chi Minh City",
           factSectLbl: "Tradition",
-          factSectVal: "Mahayana Buddhism — Lam Te Zen Lineage",
+          factSectVal: "Mahayana Buddhism - Lam Te Zen Lineage",
           factFounderLbl: "Founder",
           factFounderVal: "Patriarch Linh Quang Phat Chieu, 35th generation of the Lam Te lineage (around 1741)",
           factAreaLbl: "Grounds",
@@ -4981,13 +5004,13 @@
           tl5Desc: "The Ministry of Culture and Information issued Decision No. 43-VH/QĐ of 7 January 1993 ranking Phuoc Tuong Pagoda as a national heritage site.",
           recEyebrow: "NATIONAL DESIGNATION ARCHIVE",
           recTitle: "1993 Heritage Plaque & Recognition Certificate",
-          pendingPhotoHint: "Loading archival photo from Google Drive...",
+          pendingPhotoHint: "Loading photo…",
           plaqueBadge: "NATIONAL HERITAGE PLAQUE",
           plaqueTitle: "National Architectural & Artistic Heritage Plaque",
-          plaqueDesc: "National Architectural & Artistic Heritage Site — Phuoc Tuong Pagoda · Ministry of Culture and Information Decision No. 43-VH/QD dated January 7, 1993.",
+          plaqueDesc: "National Architectural & Artistic Heritage Site - Phuoc Tuong Pagoda · Ministry of Culture and Information Decision No. 43-VH/QD dated January 7, 1993.",
           certBadge: "OFFICIAL RECOGNITION CERTIFICATE",
           certTitle: "Certificate of Historic-Cultural Heritage",
-          certDesc: "Official certificate granted by Vietnam's Ministry of Culture and Information to Phuoc Tuong Pagoda under Decision No. 43-VH/QD (1993).",
+          certDesc: "Official certificate granted by Vietnam’s Ministry of Culture and Information to Phuoc Tuong Pagoda under Decision No. 43-VH/QD (1993).",
           scenesEyebrow: "SPATIAL JOURNEY",
           scenesTitle: "Spaces of the Pagoda",
           scenesLead: "Move slowly through the Main Buddha Hall, historic gateway, stone stupas, and lacquered carvings. Select any card to view its photographic collection.",
@@ -5038,9 +5061,9 @@
           openOriginal: "Open original ↗",
           vrNoticeHead: "Coming Soon / Not Yet Updated",
           vrNoticeBody: "The VR360 experience awaits an official interactive tour link or genuine 2:1 panoramic imagery (no simulated flat 360).",
-          guideItem1: "Follow the journey from Overview, History & 1993 Heritage Recognition to Spaces, Architecture, and Cultural Values.",
-          guideItem2: "In Architecture, select each structural zone to inspect architectural features and notable relics.",
-          guideItem3: "In Gallery, two rows showcase space photos (swipe sideways on phones); click any card to open the lightbox.",
+          guideItem1: "Follow the journey from Overview, History & 1993 Heritage Recognition to Spaces, Scenic Views and Culture.",
+          guideItem2: "In Spaces, select a card to view its photo collection; in Scenic Views, select a photograph to enlarge it and read its caption.",
+          guideItem3: "In Other Photos, two rows showcase space photos (swipe sideways on phones); click any card to open the lightbox.",
           guideItem4: "Use the VI / EN toggle in the header anytime to switch languages."
         }
       };
@@ -5235,7 +5258,7 @@
                   : scene.modalType === "daicuclac"
                     ? (DAI_CUC_LAC_PHOTOS.length + (isEn ? " photos" : " ảnh"))
                     : scene.modalType === "phatthichcanaga"
-                      ? (PHAT_THICH_CA_NAGA_PHOTOS.length + (isEn ? " photo" : " ảnh"))
+                      ? (PHAT_THICH_CA_NAGA_PHOTOS.length + (isEn ? " photos" : " ảnh"))
                       : scene.modalType === "tinhdodaotrang"
                         ? (TINH_DO_DAO_TRANG_PHOTOS.length + (isEn ? " photos" : " ảnh"))
                         : scene.modalType === "baothapphochieu"
@@ -5410,7 +5433,7 @@
         [topPhotos, topPhotos].forEach(function (list, copy) {
           list.forEach(function (p) {
             const card = createMarqueeCard(p);
-            if (copy) card.classList.add("is-copy");
+            if (copy) { card.classList.add("is-copy"); card.tabIndex = -1; card.setAttribute("aria-hidden", "true"); }
             marqueeTrackTop.appendChild(card);
           });
         });
@@ -5418,7 +5441,7 @@
         [bottomPhotos, bottomPhotos].forEach(function (list, copy) {
           list.forEach(function (p) {
             const card = createMarqueeCard(p);
-            if (copy) card.classList.add("is-copy");
+            if (copy) { card.classList.add("is-copy"); card.tabIndex = -1; card.setAttribute("aria-hidden", "true"); }
             marqueeTrackBottom.appendChild(card);
           });
         });
@@ -5660,6 +5683,7 @@
       let cdZone = "tien-phat"; // "tien-phat" | "hau-to"
       let cdIndex = 0;
       let cdDirection = "next";
+    let cdLastFocus = null;
 
       function getActiveChanhDienPhotos() {
         if (cdSpace === "congchua") return CONG_CHUA_PHOTOS;
@@ -5690,8 +5714,8 @@
         if (richType === "stele-buungoc" || richType === "stele-phapan") {
           panel.innerHTML = '<div class="stele-trans-bar"><span class="stele-trans-bar-label">'+(isEn?'CHINESE INSCRIPTION · READING & TRANSLATION':'VĂN BIA CHỮ HÁN · PHIÊN ÂM & DỊCH NGHĨA')+'</span><button type="button" class="stele-replay-btn">'+(isEn?'Replay ↻':'Xem lại ↻')+'</button></div><div class="stele-trans-list">'+(richType === "stele-phapan" ? PHAP_AN_TRANS_ROWS : BUU_NGOC_TRANS_ROWS).map(function(row,i){
             return '<div class="stele-trans-item" style="animation-delay:'+(0.15+i*0.35)+'s"><div class="stele-trans-head"><span class="stele-trans-pos">'+(isEn?row.enPos:row.pos)+'</span><span class="stele-trans-han" lang="zh-Hant">'+row.han+'</span></div><p class="stele-trans-phonetic">'+(isEn?'Sino-Vietnamese reading: ':'Phiên âm: ')+row.phonetic+'</p><p class="stele-trans-meaning">'+(isEn?'Meaning: ':'Dịch nghĩa: ')+(isEn?row.enMeaning:row.meaning)+'</p></div>';
-          }).join('')+'</div><p class="cd-bio-foot">'+(isEn?'Only legible passages are presented. Verse texts are checked against references.':'Chỉ trình bày phần chữ đọc được. Hai bài kệ được đối chiếu theo sách, kèm diễn giải để thuận tiện tìm hiểu.')+'</p>';
-          if(richType === "stele-phapan") panel.insertAdjacentHTML('beforeend','<p class="cd-bio-foot">'+(isEn?'Sources and editorial note:':'Nguồn và ghi chú:')+' <a href="https://giacngo.vn/hoa-thuong-thich-dat-thanh-phap-chu-phat-giao-nam-viet-post65780.html" target="_blank" rel="noopener">Giác Ngộ — Pháp Ấn / Như Quới</a> · <a href="https://zh.wikisource.org/zh-hant/仙佛奇蹤/卷八" target="_blank" rel="noopener">仙佛奇蹤 · 無生訣</a>. '+(isEn?'Some disciple biographies report 1947; the inscription and Giác Ngộ give Bính Tuất (1946). The familial relationship and Dharma name are supported by Giác Ngộ.':'Một số tiểu sử đệ tử ghi 1947; bia và bài Giác Ngộ nêu Bính Tuất (1946). Giác Ngộ xác nhận Ngài là người em thứ sáu của Hòa thượng Đạt Thanh. Giữ phân biệt các nguồn, chưa tự hợp nhất mốc năm.')+'</p>');
+          }).join('')+'</div><p class="cd-bio-foot">'+(richType === "stele-phapan" ? (isEn?'Only legible passages are presented. Verse texts are checked against references.':'Chỉ trình bày phần chữ đọc được. Hai bài kệ được đối chiếu theo sách, kèm diễn giải để thuận tiện tìm hiểu.') : (isEn?'Only legible passages are presented.':'Chỉ trình bày phần chữ đọc được, kèm diễn giải để thuận tiện tìm hiểu.'))+'</p>';
+          if(richType === "stele-phapan") panel.insertAdjacentHTML('beforeend','<p class="cd-bio-foot">'+(isEn?'Sources and editorial note:':'Nguồn và ghi chú:')+' <a href="https://giacngo.vn/hoa-thuong-thich-dat-thanh-phap-chu-phat-giao-nam-viet-post65780.html" target="_blank" rel="noopener">Giác Ngộ - Pháp Ấn / Như Quới</a> · <a href="https://zh.wikisource.org/zh-hant/仙佛奇蹤/卷八" target="_blank" rel="noopener">仙佛奇蹤 · 無生訣</a>. '+(isEn?'Some disciple biographies report 1947; the inscription and Giác Ngộ give Bính Tuất (1946). The familial relationship and Dharma name are supported by Giác Ngộ.':'Một số tiểu sử đệ tử ghi 1947; bia và bài Giác Ngộ nêu Bính Tuất (1946). Giác Ngộ xác nhận Ngài là người em thứ sáu của Hòa thượng Đạt Thanh. Giữ phân biệt các nguồn, chưa tự hợp nhất mốc năm.')+'</p>');
           panel.querySelector('.stele-replay-btn').addEventListener('click',function(){renderRichPanel(richType,panel);});return;
         }
         if (richType === "bio-phochieu") {
@@ -5700,14 +5724,14 @@
                 "Former Deputy Head of the Central Control Board, Vietnam Buddhist Sangha",
                 "Member of the Control Board, Executive Council of the Vietnam Buddhist Sangha in Ho Chi Minh City",
                 "Advisory Member of the Executive Council of the Vietnam Buddhist Sangha in District 3 (formerly), former Chief Representative of Buddhism in District 3 (formerly)",
-                "Head of the Linh Nguyên – Phước Tường Patriarchal Lineage",
+                "Head of the Linh Nguyên - Phước Tường Patriarchal Lineage",
                 "Abbot (Viện chủ) of Đại Hạnh Pagoda, District 3 (formerly)"
               ]
             : [
                 "Nguyên Phó Trưởng ban Kiểm soát Trung ương Giáo hội Phật giáo Việt Nam",
                 "Ủy viên Kiểm soát Ban Trị sự Giáo hội Phật giáo Việt Nam Thành phố Hồ Chí Minh",
                 "Chứng minh Ban Trị sự Giáo hội Phật giáo Việt Nam Quận 3 (cũ), nguyên Chánh Đại diện Phật giáo Quận 3 (cũ)",
-                "Trưởng Tông môn Tổ đình Linh Nguyên – Phước Tường",
+                "Trưởng Tông môn Tổ đình Linh Nguyên - Phước Tường",
                 "Viện chủ Chùa Đại Hạnh, Quận 3 (cũ)"
               ];
 
@@ -5748,7 +5772,7 @@
                   pos: "Left Column",
                   han: "寂于癸巳年六月二十六日卯時",
                   phonetic: "Tịch vu Quý Tỵ niên, lục nguyệt nhị thập lục nhật, Mão thời",
-                  meaning: "Entered Nirvana during the Mão hour (5:00–7:00 AM) on the 26th day of the 6th lunar month, Quý Tỵ year (August 2, 2013)."
+                  meaning: "Entered Nirvana during the Mão hour (5:00-7:00 AM) on the 26th day of the 6th lunar month, Quý Tỵ year (August 2, 2013)."
                 }
               ]
             : [
@@ -5774,7 +5798,7 @@
                   pos: "Hàng dọc bên trái",
                   han: "寂于癸巳年六月二十六日卯時",
                   phonetic: "Tịch vu Quý Tỵ niên, lục nguyệt nhị thập lục nhật, Mão thời",
-                  meaning: "Viên tịch vào giờ Mão (5h–7h sáng), ngày 26 tháng 6 âm lịch năm Quý Tỵ (tức ngày 02/08/2013)."
+                  meaning: "Viên tịch vào giờ Mão (5h-7h sáng), ngày 26 tháng 6 âm lịch năm Quý Tỵ (tức ngày 02/08/2013)."
                 }
               ];
 
@@ -5862,7 +5886,7 @@
           return;
         }
 
-        cdModalEyebrow.textContent = isEn ? "SANCTUARY · FRONT BUDDHA — ANCESTRAL HALL" : "KHÔNG GIAN · TIỀN PHẬT — HẬU TỔ";
+        cdModalEyebrow.textContent = isEn ? "SANCTUARY · FRONT BUDDHA - ANCESTRAL HALL" : "KHÔNG GIAN · TIỀN PHẬT - HẬU TỔ";
         cdModalTitle.textContent = isEn ? "Main Buddha Hall (Chánh điện)" : "Chánh điện";
         cdSidebarKicker.textContent = isEn ? "Sanctuary Layout" : "Cấu trúc Chánh điện";
         cdSidebarTitle.textContent = isEn ? "Front Buddha · Ancestral" : "Tiền Phật · Hậu Tổ";
@@ -5992,7 +6016,9 @@
         cdZone = initialZone || "tien-phat";
         cdIndex = initialIdx || 0;
         cdDirection = "next";
+        cdLastFocus = document.activeElement;
         cdModal.classList.add("is-open");
+        cdCloseBtn.focus({ preventScroll: true });
         document.body.style.overflow = "hidden";
         renderChanhDienStage(true);
       }
@@ -6000,6 +6026,7 @@
       function closeChanhDienModal() {
         cdModal.classList.remove("is-open");
         document.body.style.overflow = "";
+        if (cdLastFocus && cdLastFocus.isConnected) cdLastFocus.focus({ preventScroll: true });
       }
 
       cdZoneBtnTienPhat.addEventListener("click", function () {
@@ -6127,7 +6154,14 @@
         toggleMobileDrawer();
       });
 
-      mobileDrawer.querySelectorAll("a").forEach(function (link) {
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && mobileDrawer.classList.contains("is-open")) {
+        toggleMobileDrawer(false);
+        mobileMenuBtn.focus();
+      }
+    });
+
+    mobileDrawer.querySelectorAll("a").forEach(function (link) {
         link.addEventListener("click", function () {
           toggleMobileDrawer(false);
         });
