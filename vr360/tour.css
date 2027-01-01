@@ -126,3 +126,6 @@
 .vr-light-next { right: 12px; top: 50%; translate: 0 -50%; }
 .vr-light-so { position: absolute; bottom: 14px; left: 50%; translate: -50% 0; font-size: 13px; opacity: 0.8; }
 .vr-info[hidden], .vr-light[hidden], .vr-light button[hidden] { display: none; }
+
+/* không hiện vòng chờ khi tải ảnh 360: ảnh cũ giữ nguyên tới khi ảnh mới sẵn sàng rồi tan dần */
+.psv-loader-container { display: none !important; }

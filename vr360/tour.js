@@ -149,7 +149,6 @@ export function mountTour(root, { start } = {}) {
     moveSpeed: 1.25,
     mousewheelCtrlKey: false,
     touchmoveTwoFingers: false,
-    loadingTxt: "Đang tải ảnh 360°…",
     lang: { loadError: "Không tải được ảnh 360°.", webglError: "Trình duyệt này không hỗ trợ WebGL." },
     plugins: [
       [MarkersPlugin, {}],
@@ -168,7 +167,7 @@ export function mountTour(root, { start } = {}) {
           const back = fromNode && fromLink ? byId[toNode.id]?.links.find((l) => l.to === fromNode.id) : null;
           const go = fromNode && fromLink ? byId[fromNode.id]?.links.find((l) => l.to === toNode.id) : null;
           if (back && go) yaw = p.yaw + deg(back.az + 180 - go.az);
-          return { showLoader: true, effect: "fade", rotation: false, speed: 700, rotateTo: { yaw, pitch: Math.abs(p.pitch) > deg(25) ? 0 : p.pitch }, zoomTo: viewer.getZoomLevel() };
+          return { showLoader: false, effect: "fade", rotation: false, speed: 1000, rotateTo: { yaw, pitch: Math.abs(p.pitch) > deg(25) ? 0 : p.pitch }, zoomTo: viewer.getZoomLevel() };
         },
         arrowStyle: { element: makeArrow, size: { width: 84, height: 84 } },
         showLinkTooltip: false,
